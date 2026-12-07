@@ -66,18 +66,33 @@ partial recovery; no commit or tested independent source backup existed at that
 inspection. Limited searches found no other checkout or named source archive;
 that is not proof no backup exists elsewhere. Preserve unreachable objects.
 
-The user subsequently approved the recovery/documentation proposals: reconcile
-these docs, review intended source and create a local initial baseline. Obtain the
-actual resulting baseline from `git log -1`; approval alone is not commit evidence.
-See [recovery instructions](deployment.md#source-recovery-baseline) for source
-restoration and limits. A local baseline is distinct from an independent private
-backup, public publication and a tested database/system restore. No push, remote
-backup, public publication or deployment continuation is included in this approval.
+The user approved the recovery/documentation proposals. Local initial commit
+`9dadb46078cad0f6f1b4cce75caecd5a65fcb730` now contains 113 reviewed files. The
+staged path/content review excluded private runtime material; URL matches were a
+placeholder and a synthetic test fixture. This is a focused review, not proof
+that all possible secret formats or security defects have been eliminated.
 
-Next: finish/review the local baseline and isolated source-restoration evidence,
-then await authorization before resuming Step 16. No application behavior changes
-are part of this documentation update. Keep secrets and private operational
-inventory outside source intended for publication.
+On December 7 an isolated `git clone --no-local` restored that commit, verified
+all 113 checkout files against Git blob hashes, confirmed clean status and absent
+private/generated runtime files, and passed six dependency-free preflight tests.
+The temporary checkout was removed. No dependency install, application build,
+browser run, database access or remote administration was performed. The first
+sandboxed clone failed; the successful retry ran outside the sandbox. Windows
+read-only Git pack files required explicit temporary-directory cleanup, which
+completed. No original Git objects were pruned.
+
+A local baseline and local source restoration are now established. Independent
+private backup, public publication and database/VPS restoration remain separate,
+unverified milestones. No remote is configured and no push/publication occurred.
+The companion documentation commit records this evidence after the baseline;
+`git log` distinguishes it from the initial source snapshot. See
+[recovery instructions](deployment.md#source-recovery-baseline).
+
+Next: user review of the baseline/documentation result, then resume Step 16 only
+when authorized. Deployment remains paused. No application behavior changed.
+Downloads source documents remain historical snapshots; a dated correction and
+handoff companion identifies their provenance and superseded claims. Do not import
+private Coherence standing details or a business-plan backlog into this repository.
 
 ### Local inspected versions
 

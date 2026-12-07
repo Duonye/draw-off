@@ -60,3 +60,20 @@ Rerun approved checks after source restoration or meaningful changes, then recor
 date, environment, exact commands, result and exclusions. Do not run against the
 production service just to reproduce a historical count. Hosted acceptance and
 restoration require separate evidence; see deployment.md.
+
+## Source-restoration evidence — December 7, 2026
+
+Initial local commit: `9dadb46078cad0f6f1b4cce75caecd5a65fcb730` (113 files).
+A non-hardlinked isolated local clone matched the commit ID, all 113 working-file
+Git blob hashes and clean status. Private server `.env`, dependencies, generated
+Prisma output and runtime spool files were absent. Six dependency-free deployment
+preflight tests passed from that restored checkout. No installation, database
+access, application build or full regression/browser execution occurred.
+
+The initial sandbox clone failed; the retry succeeded outside it. Cleanup needed
+native Windows removal for read-only Git pack files and then completed. The
+verification checkout is not retained as a purported independent backup. This
+checks local committed-source restoration, not lost-disk, database or VPS recovery.
+The subsequent documentation-only commit records this result; it must not be
+misrepresented as another full application validation run. Existing application
+whitespace findings were retained rather than mixing formatting into the baseline.
