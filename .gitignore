@@ -1,0 +1,33 @@
+# Dependencies and generated output in every workspace
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+/apps/server/src/generated/
+/apps/server/.archive-spool/
+
+# Runtime and package-manager logs
+*.log
+npm-debug.log*
+
+# Local environment configuration; keep credential-free examples shareable
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private operational material and recovery artifacts are not source
+/private-operations/
+/recovery/
+*.pem
+*.key
+*.p12
+*.pfx
+*.bundle
+*.dump
+*.backup
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db

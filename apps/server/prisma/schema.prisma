@@ -1,0 +1,42 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Finished-game archives only. Live rooms and private session tokens stay in memory.
+model Game {
+  id         String      @id @db.Uuid
+  roomCode   String      @db.VarChar(6)
+  finishedAt DateTime    @db.Timestamptz(3)
+  outcome    Json
+  rounds     GameRound[]
+  access     GameAccess[]
+
+  @@index([finishedAt])
+}
+
+model GameRound {
+  gameId      String @db.Uuid
+  roundNumber Int
+  results     Json
+  game        Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, roundNumber])
+}
+
+model GameAccess {
+  gameId    String @db.Uuid
+  playerId  String @db.Uuid
+  tokenHash String @db.Char(64)
+  game      Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, playerId])
+  @@unique([gameId, tokenHash])
+}

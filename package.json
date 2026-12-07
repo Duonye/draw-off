@@ -1,0 +1,27 @@
+{
+  "name": "draw-off",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Draw Off! - A real-time multiplayer drawing and guessing party game",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:server": "npm run dev --workspace=apps/server",
+    "smoke:production": "npm run build && node scripts/smoke-production.mjs",
+    "deployment:check": "node scripts/check-deployment.mjs",
+    "test:deployment": "node --test scripts/check-deployment.test.mjs",
+    "build": "npm run build --workspace=packages/shared && npm run build --workspace=apps/server && npm run build --workspace=web",
+    "pretest": "npm run build --workspace=packages/shared",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "license": "UNLICENSED",
+  "overrides": {
+    "ws": "^8.23.1",
+    "@prisma/config": {
+      "effect": "^3.22.1"
+    }
+  }
+}

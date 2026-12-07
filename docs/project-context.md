@@ -1,0 +1,214 @@
+# Draw Off! project context
+
+## Classification and location
+
+The user classifies projects as Personal, Collective, or Industry. Draw Off! is
+classified as **Collective**, as explicitly requested by the user. This is the
+user's organizational framework; it does not imply additional collaborators,
+permissions, or changes to the approved architecture and product rules.
+
+Requested repository location:
+`C:\Users\Owner\Documents\Project Tracker\Collective\draw-off`
+
+Previous location:
+`C:\Users\Owner\Documents\Project Tracker\Personal\draw-off`
+
+The relocation includes the existing Git metadata, untracked working files,
+dependencies and project documentation. npm workspace junctions need to resolve
+within the relocated repository. Open editors, terminals and development
+processes must use the new root after the move.
+
+## Current roadmap checkpoint — December 7, 2026
+
+[Product rules](product-rules.md) is the authoritative editable specification;
+[verification](verification.md) separates approvals, code and dated evidence.
+External Word/PDF documents are reconstructed snapshots, not later approvals.
+The Coherence business plan and private standing audit are background, not this
+project's backlog or publishable repository material.
+
+- A–D: lobby, drawing, guessing, voting, host review, scoring, normal-round
+  advancement and repeated sudden death are implemented. Specific real-time and
+  accelerated browser checks are recorded; Phase G does not prove complete browser
+  verification or production readiness of earlier phases.
+- E: local PostgreSQL 19 and Prisma history integration, hashed private history
+  access and disk-spooled completed archives are implemented. Pending archives can
+  replay after process restart. Active rooms, timers and credentials remain in
+  memory and do not survive restart. Disk-loss recovery is not established.
+- F: targeted reliability/security checks and CI configuration exist. Previously
+  recorded passes: 118 regression tests and two PostgreSQL integration tests on
+  December 4; six deployment-preflight tests on December 5; build/lint and compiled
+  smoke results have separate scope. These are not fresh runs or production proof.
+  GitHub-hosted CI execution remains unverified.
+- G: the user selected the VPS learning route and reported a DigitalOcean server
+  running in Toronto: Ubuntu 24.04 LTS, 1 vCPU, 2 GB RAM, 50 GB SSD. Reviewed cost
+  is US$14.40/month before tax including weekly backups. Provisioning and weekly
+  backup selection are user reports; no restore test has been recorded.
+
+User-reported deployment evidence through December 6: server SSH identity checked,
+non-root administrator login and sudo succeeded, system updates and reboot
+completed, and the firewall was enabled with startup activation. **Step 16 remains
+unconfirmed:** a fresh administrator SSH connection after firewall activation and
+review of actual firewall rules. Keep existing access; do not disable authentication
+methods before testing a replacement. No remote operations were done for the
+December 7 reconciliation or documentation/baseline work.
+
+Production runtime/database installation, application release, domain/HTTPS,
+monitoring alerts, representative capacity and backup restoration remain pending.
+No production gameplay or app publication is verified. Deployment continuation is
+paused until separately resumed; do not restart provisioning.
+
+### Recovery and authorized current work
+
+December 7 inspection: one Collective worktree on unborn main, zero tracked files,
+111 nonignored untracked files and no Git remote. Git contains 7,101 blobs and 32
+trees, including repository-shaped trees with 110/108 paths. These may support
+partial recovery; no commit or tested independent source backup existed at that
+inspection. Limited searches found no other checkout or named source archive;
+that is not proof no backup exists elsewhere. Preserve unreachable objects.
+
+The user subsequently approved the recovery/documentation proposals: reconcile
+these docs, review intended source and create a local initial baseline. Obtain the
+actual resulting baseline from `git log -1`; approval alone is not commit evidence.
+See [recovery instructions](deployment.md#source-recovery-baseline) for source
+restoration and limits. A local baseline is distinct from an independent private
+backup, public publication and a tested database/system restore. No push, remote
+backup, public publication or deployment continuation is included in this approval.
+
+Next: finish/review the local baseline and isolated source-restoration evidence,
+then await authorization before resuming Step 16. No application behavior changes
+are part of this documentation update. Keep secrets and private operational
+inventory outside source intended for publication.
+
+### Local inspected versions
+
+Node 22.22.0, npm 10.9.4, React 19.3.1, Vite 8.3.6, Tailwind 4.3.5, Socket.IO
+4.8.4, Prisma/client/PostgreSQL adapter 7.10.1 and pg 8.23.1. TypeScript is 6.0.3
+for web and 7.0.2 for server/shared. These were read from the local installed/locked
+packages on December 7, not from the VPS. The backend uses Node HTTP, not Express.
+
+## Historical development evidence
+
+The dated narrative below preserves prior scope and evidence; its historical
+"next" or "current" statements do not override the checkpoint above.
+
+Project plan: complete a playable Draw Off! game.
+Roadmap: A Lobby → B Drawing → C Guessing → D Voting/scoring → E Persistence →
+F Quality/security → G Deployment.
+
+The relocation is a maintenance task interrupting Phase D's creativity-voting
+prerequisite. Voting implementation and automated checks passed before the move;
+the requested three-player browser verification subsequently passed all five
+user-reported checks. Voting was then increased to 45 seconds. Current work returns
+to Phase C host adjudication, which passed the reported browser scenarios. The
+user confirmed the 45-second voting countdown. The agent verified round scoring,
+refresh recovery and synchronized advancement to round two in a three-player
+browser session on November 30, 2026. Five normal rounds, cumulative scores and
+finished-room restoration are covered by server tests. The user subsequently
+approved repeated sudden death for ties, including a guessing-only exception for
+two-player extra rounds. That implementation passes 94 tests and build/static
+checks. Browser tooling subsequently recovered, and an accelerated two-player
+browser run verified five normal rounds, repeated sudden death, a 2–0 guessing-only
+win and finished-game refresh restoration. Two subsequent three-player browser
+games verified active-round contender forfeiture and a no-eligible-contender
+ending, including refresh recovery. See the documented scenario and timing limits.
+See [Sudden death](sudden-death.md).
+See [Round advancement](round-advancement.md) for verification limits and next work.
+The next hardening step fixed missing acknowledgement callbacks on room events
+and added a real Socket.IO transport regression. All 95 tests, builds, type checks
+and lint passed; see [Network reliability](network-reliability.md). One damaged
+installed compiler declaration was restored from the exact lockfile-verified
+package, without changing dependency versions.
+The subsequent Phase F reliability step guards browser session-storage failures,
+keeps the active session in memory when persistence fails, and displays a storage
+warning across screens. Clearing a session invalidates memory even if storage or
+draft cleanup fails. All 102 tests and the same build/static checks passed on
+December 1, 2026. Storage faults were simulated in unit tests; the warning's actual
+browser rendering remains unverified. See [Network reliability](network-reliability.md).
+The following Phase F step adds per-connection Socket.IO request budgets before
+application handlers: a 40-request burst with 20 requests replenished per second.
+Excess acknowledged requests receive a fixed retry error without mutation or
+disconnection. Unit and real-transport regression checks bring the passing suite
+to 105 tests; builds, server type checking and frontend lint also passed. This is
+not a substitute for connection-level or distributed production abuse protection.
+The next Phase F step makes acknowledged Leave Room retries succeed after an
+already-completed departure, allowing existing client cleanup to recover from a
+lost success acknowledgement. The real transport regression verifies repeated
+departures and rejection of departed credentials. All 105 tests and server
+type/build checks passed. Actual packet loss and browser navigation were not
+tested in this step.
+Identical create/join retries on the same live connection now recover the original
+credentials and player with fresh room/private state. Changed requests remain
+rejected and leaving clears the retry record. All 105 tests and server type/build
+checks passed. Recovery after losing the initial connection before receiving any
+credentials remains separate work. Client entry pending/navigation guards were
+subsequently added: forms disable inputs, submission and Back until success,
+rejection or timeout; a synchronous guard prevents duplicate emissions before
+rerender. The web build and lint passed. Browser interaction and timeout behavior
+were not exercised in this frontend step.
+The following verification pass expanded real Socket.IO coverage for public
+credential privacy, all eight game-action authorization boundaries, invalid
+reconnection and unchanged room membership/state after rejection. All 19 web
+tests, the web build and lint passed. No application behavior changed and no
+browser interaction was tested in this pass.
+Repository sharing hygiene was then corrected by adding a root `.gitignore`.
+Dependencies, workspace build output, coverage, TypeScript build metadata, logs
+and local `.env` configuration are excluded; environment examples remain eligible
+for version control. Git checks verified ten ignored paths and six retained
+source/config/example paths. No files were deleted, staged or committed. These
+patterns prevent common accidental additions; they are not a credential audit.
+On December 3, 2026, root build ordering was corrected to shared → server → web.
+Both apps consume the shared package's generated JavaScript/declarations, so npm's
+previous workspace enumeration could build apps against missing or stale output.
+Root `npm test` now builds shared contracts through `pretest`; direct workspace
+commands still require shared output to exist. Verification temporarily backed up
+the two shared entry files: shared output regenerated and the server built, then
+the web compiler exited with Windows process code `3221225477` without a source
+diagnostic. An unchanged full root build retry passed, followed by all 105 tests.
+Probe backups were cleaned up. This checks dependency ordering, not a fresh npm
+installation or a fully empty build tree. The native process crash remains
+unexplained; the same code was previously observed during lint.
+
+On December 3, 2026, isolated browser verification on ports 3011/5181 confirmed
+single-click room creation, a recoverable "Room not found" join error followed by
+successful entry, two Connected players without duplication, guest refresh
+restoration, intentional guest departure updating the host back to one player
+with Start disabled, and both players remaining home after leave plus refresh.
+The disposable room was closed and verification tabs/servers were cleaned up.
+An initial native double-click creation attempt unexpectedly returned to home;
+its cause was not established and it is not recorded as a passing duplicate-click
+test. Pending-state appearance, timeout behavior, storage failures and actual
+lost acknowledgements were not verified in this browser run. No application code
+changed. The browser helper required an empty placeholder at the obsolete
+Personal workspace path; the repository remains in Collective.
+
+Focused reproduction subsequently confirmed the creation double-click issue via
+both native and DOM-targeted input. At 1280×720, Create Room's centre (about
+640,561) overlapped the newly rendered lobby's Leave Room button. Server logs
+showed creation immediately followed by intentional departure; a single-click
+control remained in the lobby.
+
+The approved fix adds `LeaveRoomButton.tsx`, a shared native modal dialog used by
+lobby, gameplay and results. Leave Room now requests confirmation; only Confirm
+leave invokes the existing departure callback. Stay in room receives initial
+focus, Enter on that default keeps membership, Escape cancels, and native dialog
+behavior contains focus and restores it after closing. Button's props now support
+React 19's ref forwarding to focus the safe action.
+
+The web build and lint passed. Browser verification confirmed that a DOM-targeted
+Create Room double-click opens confirmation without leaving, Stay and refresh
+retain the same room, Escape/Enter cancel, a Leave Room double-click does not
+depart, and explicit confirmation returns home and remains home after refresh.
+No browser console errors were captured. A native double-click automation attempt
+encountered a target-check error, so the successful regression uses the DOM-targeted
+method that reproduced the original defect. The reusable component's gameplay and
+results placements were built/type-checked but not separately exercised in-browser.
+Disposable room, tab and verification servers were cleaned up. No backend or
+gameplay rules changed. These checks resolve the previously unexplained observation
+at the tested viewport; responsive sizes have not been exhaustively tested.
+Classification does not change this
+sequence or authorize unrelated implementation.
+
+Relocation completed: repository contents and Git metadata are at the Collective
+location. All three npm workspace junctions were recreated against this root.
+Reopen the repository in Codex and terminals at the new location before resuming.
+

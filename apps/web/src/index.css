@@ -1,0 +1,48 @@
+
+@import "tailwindcss";
+
+/* Draw Off! design tokens */
+@theme {
+  --color-game-bg: #0b1020;
+  --color-game-surface: #17213a;
+  --color-game-primary: #818cf8;
+  --color-game-secondary: #22d3ee;
+  --color-game-accent: #fbbf24;
+  --color-game-coral: #fb7185;
+
+  --color-game-text: #f8fafc;
+  --color-game-muted: #cbd5e1;
+
+  --font-game: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+/* Global application styles */
+:root {
+  font-family: var(--font-game);
+  color: var(--color-game-text);
+  background-color: var(--color-game-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-game-secondary);
+  outline-offset: 3px;
+}
