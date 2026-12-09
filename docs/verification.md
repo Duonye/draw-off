@@ -219,3 +219,33 @@ one backend-process restart; it does not exercise a pending archive during outag
 full-machine restart, active-room recovery, database restore or disk-loss recovery.
 No new agent browser, HTTP or database check was run for these reported results.
 Next: host firewall/external port exposure review, then remaining scoped acceptance.
+
+## Hosted exposure, three-player voting and forced transports — December 9, 2026
+
+User-reported Steps 69–70: UFW active with default deny incoming/allow outgoing,
+only TCP 22/80/443 allowed inbound on IPv4/IPv6. PC Test-NetConnection returned
+False for public ports 3001 and 5432. An initial Linux-shell attempt did not test
+reachability; an initial duplicated 3001 report did not cover 5432. The subsequent
+explicit Windows PowerShell results supply both checks. Scope: that external PC
+path, alongside reported firewall policy; not an exhaustive network scan.
+
+Steps 71–73: three separate sessions synchronized. User confirmed a 45-second
+voting window, no self-votes, vote locks, and no premature other prompts/guesses/
+vote totals. Host review followed voting and all sessions agreed on results.
+For the user-clarified second round: Guest 1 1 guess + 1 draw + 1 vote = 3 round,
+5 total; Guest 2 1 + 2 + 1 = 4 round, 5 total; Tester 2 + 1 + 1 = 4 round, 4 total.
+Two partial decisions were attributed to host review; one correct guess was
+automatic. Three displayed +1 creativity rewards sum to three. Ranks 1/1/3 are
+consistent with totals 5/5/4. These imply earlier 2/1/0 but those earlier values
+were not separately captured. Original private voter-to-target notes were not
+supplied, so the recorded check is displayed arithmetic and device agreement.
+
+Step 74 agent check: a Node Socket.IO client from the local PC connected to the
+public HTTPS hostname first with transports=[websocket], then [polling], upgrade
+false/reconnection false, valid Origin and ordinary certificate verification.
+Each connected engine transport matched the requested transport; both clients
+were disconnected. No rooms or game events were created and no service restarted.
+The sandbox attempt failed, and the network-enabled retry outside it succeeded.
+This demonstrates both proxy transport paths from that PC, not application actions
+under each transport, a phone/browser matrix, load or a comprehensive audit.
+Database backup/restore and monitoring remain separate pending acceptance work.

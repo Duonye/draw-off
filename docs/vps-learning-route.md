@@ -8,23 +8,21 @@ reboot and firewall activation. These are user-reported results, not a fresh
 remote inspection. That earlier checkpoint did not verify application hosting or restoration;
 subsequent initial HTTPS evidence is qualified below.
 
-**Current manual checkpoint: Step 69 — host firewall review and external port
-exposure checks.** Initial HTTPS deployment was followed by user-reported PC/phone
-lobby/reconnect checks, a five-round cycle, a controlled two-player sudden-death
-win (15–13), refresh preservation and host/guest history including direct copied-
-link new-tab refresh. A reported accumulation concern was reconciled against the
-supplied row (previous Total 3 + Round 1 = Total 4); no bug fix was needed.
+**Current manual checkpoint:** use [project context](project-context.md) as the
+single current task record. [Verification](verification.md) retains dated evidence
+and limits so this roadmap does not duplicate a changing step number.
 
-This is selected user-reported hosted coverage, not an agent-observed browser run
-or comprehensive release certification. Subsequent missing/invalid-credential API
-checks returned generic 404 for metadata and round history. A backend restart in
-a user-confirmed inactive-game window briefly returned 502, then recovered; both
-PC and phone reopened/refreshed the saved 15–13 history and round images/results.
-Actual port exposure, forced transports, three-player voting, monitoring/capacity
-and database/VPS backup restoration remain pending. Active-game restart recovery
-is not implemented; the history check does not establish disaster recovery.
-See [current status](project-context.md), [verification](verification.md) and
-[deployment](deployment.md). Preserve live rooms during remaining checks.
+Selected hosted checks cover PC/phone lobby/reconnection, five two-player rounds,
+a 15–13 sudden-death ending and history/clipboard/refresh, token-free browser gating,
+missing/invalid API rejection, completed history after a controlled backend restart,
+host firewall and external private-port rejection. One three-player round verified
+voting/review order and displayed scoring. Most are user reports. Separate agent
+protocol checks forced WebSocket and polling through HTTPS without game mutations.
+
+This does not establish active-game restart recovery, a complete gameplay/network
+matrix, capacity, monitoring readiness or database/VPS disaster restoration. The
+next recovery work prepares a protected backup and isolated database restore.
+Do not repeat provisioning or interrupt active rooms during later operations.
 
 ## Initial design
 

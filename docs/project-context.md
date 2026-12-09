@@ -143,13 +143,38 @@ results and refresh successfully after the backend restart. This verifies comple
 history survival across that process restart, not active-game recovery, database
 restore, disk-loss recovery or a boot/dependency readiness guarantee.
 
-Current manual checkpoint: Step 69 — inspect the host firewall after public HTTPS
-activation, then check backend/database port reachability from outside the VPS.
-Next remaining acceptance work includes forced polling/WebSocket checks,
-three-player hosted voting, monitoring, capacity and database backup restoration.
-The source retrieval test and prior local simulations remain separately scoped.
-Do not repeat completed tests or restart while players are active. These deployment
-results were supplied by the user, not agent remote administration/browser tests.
+Steps 69–73 (user-reported, December 9): firewall active, default deny incoming,
+allow outgoing, and only TCP 22/80/443 inbound for IPv4/IPv6. PC PowerShell tests
+could not connect to backend 3001 or PostgreSQL 5432 at the public hostname. Both
+ports have explicit results after correcting an initial shell mismatch and a
+repeated 3001 request; this covers that PC/network path, not every network.
+
+Three-player hosted voting checks passed by user report: 45-second window, no
+self-selection, locked votes and no premature other-player prompts/guesses/totals.
+Review followed voting and all sessions agreed. Supplied round-two results showed
+Guest 1 Guess/Draw/Votes = 1/1/1 (Round 3, Total 5), Guest 2 = 1/2/1 (Round 4,
+Total 5), Tester = 2/1/1 (Round 4, Total 4). Drawing breakdowns matched two reviewed
+partials and one automatic correct guess; displayed vote bonuses were one each,
+summing to three. Ranks 1/1/3 match cumulative totals. The user clarified this was
+round two; prior-round totals were not separately supplied, so this establishes
+consistent displayed arithmetic rather than an independent cross-round ledger
+comparison. This was one three-player voting/scoring scenario, not a full
+three-player five-round lifecycle.
+
+Step 74: the agent's temporary Socket.IO client checks from the local PC forced
+WebSocket and HTTP polling separately through the public HTTPS proxy with upgrades
+disabled and expected Origin. Both connected using the requested transport and
+were closed; no rooms/game events were created. The sandbox attempt failed;
+the retry with network access outside the sandbox succeeded. This is protocol
+connectivity, not a browser/phone transport matrix or live gameplay test.
+
+Current manual checkpoint: Step 75 — inspect PostgreSQL backup tooling, database
+size and available backup disk before creating a protected backup and restoring
+into an isolated disposable database. No dump/restore or new remote administration
+has occurred for this checkpoint. Keep backups outside source and preserve active
+rooms. Monitoring/alerts, capacity, backup/off-server retention and restoration
+still need scoped work; source retrieval and history after process restart are
+separate evidence. Do not claim active-game restart recovery or a completed audit.
 
 ### Recovery and authorized current work
 
