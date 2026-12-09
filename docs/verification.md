@@ -164,3 +164,36 @@ established by that health response. Backend/database port closure still needs
 final firewall/off-server review. The next check is the home page from the user's
 PC; gameplay/history, alerts, load and restoration remain pending. All results
 here were supplied by the user; no agent remote operation or browser test ran.
+
+## User-reported hosted game/history checks — December 9, 2026
+
+Steps 54–56: PC frontend/images/styling loaded without certificate warning; host
+creation and guest phone joining showed two Connected members. Airplane-mode
+interruption produced the local phone warning, host Reconnecting indicator and
+start disablement. Restoration returned both Connected with two players and start
+enabled. Phone mobile-data use and explicit transport selection were not confirmed.
+
+Steps 57–59: first-round prompts/drawing/guessing/timers/submission/review behavior
+was confirmed; first scoring/device agreement and phone refresh were confirmed
+without exact initial scores. A later concern that scores did not accumulate was
+investigated without changing source/server: the round-two row was Guess 0, Draw 1,
+Votes 0, Round 1, Total 4, with previous Total 3. It supports correct addition for
+that observation. Thirteen name-filtered local scoring/advancement tests passed:
+`node --import tsx --test --test-name-pattern='cumulative|scoring|score|round advancement|new round|five|review.*finish' src/scoring.test.ts src/rooms.test.ts`
+from apps/server. They use in-memory/simulated fixtures, not the VPS/database.
+The user then confirmed both devices offered sudden death after round five;
+intermediate per-round values were not independently captured.
+
+Step 60 exact supplied extra-round table: Tester Guess 2 / Draw 0 / Votes 0 /
+Round 2 / Total 15; Guest all current-round values 0 / Total 13. Winner Tester;
+phone refresh retained state. Steps 61–62: host/guest saved history matched 15–13;
+round one and the extra round displayed drawings/prompts/guesses/points; refresh
+preserved access. The guest opened a copied private link in another tab and
+refreshed successfully; the user clarified direct clipboard copying succeeded.
+No private URLs/tokens were copied into this record.
+
+All hosted observations here are user reports. No new agent browser/production
+query was performed. This does not establish unauthenticated API rejection,
+three-player voting, forced transport coverage, active-game restart recovery,
+backup restoration, load or a complete security audit. Next verify token-free
+browser history gating, then API authorization and safely scoped recovery checks.

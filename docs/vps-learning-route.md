@@ -8,16 +8,19 @@ reboot and firewall activation. These are user-reported results, not a fresh
 remote inspection. That earlier checkpoint did not verify application hosting or restoration;
 subsequent initial HTTPS evidence is qualified below.
 
-**Current manual checkpoint: Step 54 — verify the HTTPS frontend from the user's
-PC.** Steps 32–53 were reported successful: hostname/DNS, private configuration,
-read-only deploy key and clean VPS clone at 75e2161, locked dependency install,
-production build, service-context preflight/database login, both Prisma migrations
-and table ownership, systemd backend enabled/active/local health, Caddy 2.11.9,
-static frontend permissions and validated proxy routing. After allowing TCP 80/443
-and reloading Caddy, HTTPS health returned success from the VPS without bypassing
-certificate checks. External browser/gameplay, history, port exposure, monitoring,
-capacity and restoration are not established. See [current status](project-context.md)
-and [deployment](deployment.md); do not repeat provisioning or earlier steps.
+**Current manual checkpoint: Step 63 — token-free history URL in a fresh private
+browser context.** Initial HTTPS deployment was followed by user-reported PC/phone
+lobby/reconnect checks, a five-round cycle, a controlled two-player sudden-death
+win (15–13), refresh preservation and host/guest history including direct copied-
+link new-tab refresh. A reported accumulation concern was reconciled against the
+supplied row (previous Total 3 + Round 1 = Total 4); no bug fix was needed.
+
+This is selected user-reported hosted coverage, not an agent-observed browser run
+or comprehensive release certification. API rejection without credentials,
+controlled restart/history retrieval, actual port exposure, forced transports,
+three-player voting, monitoring/capacity and backup restoration remain pending.
+See [current status](project-context.md), [verification](verification.md) and
+[deployment](deployment.md). Preserve live rooms during remaining checks.
 
 ## Initial design
 

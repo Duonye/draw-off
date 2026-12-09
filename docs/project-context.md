@@ -100,13 +100,40 @@ public-facing infrastructure, not a verified multiplayer release or external-
 client browser result. No backend/database firewall ports were deliberately opened;
 actual firewall review and off-server port checks remain acceptance work.
 
-Current manual checkpoint: Step 54 — open the HTTPS frontend from the user's PC
-and inspect home-screen loading/certificate behavior. Then test external clients,
-both Socket.IO transports, gameplay/private history and failure handling. No new
-agent browser, remote administration or production database test occurred in this
-documentation update. Runtime hostname/credentials/private keys stay outside the
-source inventory. Monitoring, capacity and database/VPS restoration remain pending;
-source retrieval evidence is separate. Do not repeat earlier provisioning/setup.
+Steps 54–62 (user-reported, December 9): the HTTPS frontend loaded on the PC
+without certificate warnings and with images/styling. PC/phone room creation and
+joining showed both players Connected and enabled host start. During phone
+network loss the local warning appeared, the host showed Reconnecting and disabled
+start; restoration returned exactly two Connected players and re-enabled start.
+The user did not explicitly confirm which phone network was used, and no transport-
+forcing check or exhaustive network/browser matrix is established.
+
+The first hosted drawing/guessing/review/results flow was reported successful,
+including distinct prompts, 90/45-second windows, two-player vote skipping, matched
+results and phone refresh. During later rounds a non-accumulation concern was
+reported. The supplied round-two row showed prior Total 3, current Draw/Round 1,
+and Total 4; this demonstrates correct accumulation for that example, not a defect.
+Thirteen focused local scoring/advancement tests passed without database/live
+service access. No scoring fix was made. The user then confirmed both devices
+showed sudden death after five rounds; exact intermediate arithmetic was not supplied.
+
+The controlled two-player extra round showed Tester guessing +2, drawing/votes 0,
+round +2, cumulative 15; Guest round 0 and cumulative 13. Tester was announced
+winner and phone refresh retained state. Host saved history showed the same 15–13
+outcome and round-one/extra-round drawings, prompts, guesses and awarded points;
+history refresh preserved access. Guest history and a separately opened copied
+private link also matched and survived refresh. The user explicitly confirmed
+direct clipboard copying, not the manual fallback. These are user-observed browser
+results, not new agent browser execution or a comprehensive release audit.
+
+Current manual checkpoint: Step 63 — token-free history URL in a fresh private
+browser context. Then verify unauthenticated API rejection, plan controlled
+restart/retrieval only when active games will not be interrupted, and review
+network exposure/remaining acceptance checks. Browser UI gating does not itself
+prove server authorization. Monitoring, capacity, database backup restoration,
+three-player hosted voting and explicitly forced polling/WebSocket checks remain
+pending. Source retrieval and prior local tests have separate scopes. Do not
+repeat provisioning or claim active-game restart recovery.
 
 ### Recovery and authorized current work
 

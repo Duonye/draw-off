@@ -6,9 +6,14 @@ The selected VPS remains Toronto Ubuntu 24.04 LTS, 1 vCPU / 2 GB / 50 GB SSD at
 US$14.40/month before tax including weekly backups. This does not establish
 capacity or a tested backup. See [current status](project-context.md).
 
-**Current stopping point: Step 54 — verify the HTTPS frontend from the user's PC.**
-The user reported successful health JSON over HTTPS from the VPS with certificate
-verification enabled, not an independent external-browser or gameplay result.
+**Current stopping point: Step 63 — test a token-free history URL in a fresh
+private browser context.** The user subsequently confirmed PC frontend loading,
+PC/phone lobby synchronization, temporary-disconnect warnings/controls and
+same-player restoration, five-round advancement to sudden death, a 15–13
+single-guesser extra-round win, phone refresh and both participants' saved history.
+Direct private-link copying and a new-tab open/refresh also passed by user report.
+Unauthenticated API rejection, controlled restart/retrieval and broader hosted
+coverage remain pending. Do not restart with active games; live state is volatile.
 Node 22.24.0/npm 10.9.9, PostgreSQL 19.0 and Caddy 2.11.9 are installed. The clean
 VPS source checkout was 75e2161; later local commits update documentation only.
 
@@ -26,9 +31,9 @@ Caddy proxies /socket.io and descendants, /api and descendants, and /health to
 127.0.0.1:3001 without prefix stripping. Other requests use file_server on the
 frontend directory; hash-based application navigation needs no path rewrite.
 Caddy configuration validated and the user formatted/reloaded it after allowing
-TCP 80/443. Do not open backend 3001 or PostgreSQL 5432. Firewall/off-server
-acceptance, both Socket.IO transports, browser gameplay, private history,
-monitoring and restoration still require verification. This records user output,
+TCP 80/443. Do not open backend 3001 or PostgreSQL 5432. Selected two-player gameplay/history checks now have user-reported evidence.
+Firewall/off-server port acceptance, explicitly forced Socket.IO transports,
+three-player voting, monitoring and restoration still require verification. This records user output,
 not a remote audit, and contains no private credentials, keys or live server IP.
 
 ## Runtime requirements

@@ -64,8 +64,10 @@ restart is not implemented. See [persistence setup](docs/persistence.md).
 checks. A VPS is provisioned according to user reports; the app is not yet a
 verified production release. The user reported a successful VPS build, applied
 Prisma migrations, enabled/active backend, and Caddy HTTPS health response from
-the VPS. External browser/gameplay/history acceptance and restoration remain
-pending; the next check is the HTTPS home page from the user's PC.
+the VPS. Subsequent user-reported PC/phone checks cover lobby/reconnect, five
+rounds, a 15–13 sudden-death win and private history/link refresh. Authorization,
+restart/recovery, broader gameplay/security and operational acceptance remain
+pending; see the exact checkpoint and limits below.
 
 See [project context](docs/project-context.md) and the feature documents under
 `docs/` for approved rules, verification evidence and remaining limitations.
