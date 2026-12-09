@@ -102,3 +102,18 @@ prior "not run" status only for that commit. The workflow does not run the
 explicit real-PostgreSQL integration command, browser gameplay, hosted app
 acceptance, load testing or disaster restoration. A passing source CI run does
 not deploy or prove the VPS installation. Subsequent pushes have separate runs.
+
+## User-reported host access checks — December 9, 2026
+
+Step 16: fresh non-root administrator SSH succeeded after firewall activation.
+Reported verbose host-firewall output: active, low logging, default deny incoming,
+allow outgoing, routed disabled; TCP 22 allowed from anywhere for IPv4 and IPv6.
+This does not inspect cloud firewall rules or constrain SSH to a particular client.
+
+Steps 17–19: sshd -T reported public-key authentication enabled and password/
+keyboard-interactive disabled. The user set PermitRootLogin no in an SSH drop-in,
+sshd -t returned no errors, effective output reported no and service reload
+completed. After the fresh administrator login instruction, the user returned
+root from sudo whoami and permitrootlogin no from sshd -T. A direct root rejection
+attempt remains the next check. No agent SSH connection or network audit occurred;
+these reports do not verify application installation or production security.

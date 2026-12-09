@@ -1,17 +1,21 @@
 # Deployment preparation
 
-Status — December 7, 2026: VPS provisioning and initial OS/security setup were
+Status — December 9, 2026: VPS provisioning and initial OS/security setup were
 reported by the user; see [current status](project-context.md). The DigitalOcean
 server is in Toronto, Ubuntu 24.04 LTS, 1 vCPU / 2 GB / 50 GB SSD, at a reviewed
 US$14.40/month before tax including weekly backups. This does not establish
 capacity or a working backup. Application deployment, production database, HTTPS
 and hosted gameplay remain unverified.
 
-**Preserved stopping point: Step 16, fresh administrator SSH access after firewall
-activation and review of firewall rules.** No completion result is recorded.
-Preserve existing access; do not change SSH/firewall configuration during
-reconciliation. Resume from that checkpoint only when authorized. This document
-contains no live server IP, host fingerprint, credentials or private keys.
+**Current stopping point: Step 20 — verify direct root SSH rejection.** The user
+reported Step 16 passed: fresh administrator SSH works through the active host
+firewall, whose only inbound allow rules are TCP 22 over IPv4/IPv6. Subsequent
+reported checks confirmed key authentication enabled, password/keyboard-interactive
+authentication disabled, validated PermitRootLogin no, successful ssh reload and
+fresh administrator sudo access. Direct root rejection remains untested.
+Keep the working administrator session open during that test. Next inspect runtime
+versions before installation. This runbook contains no live server IP, fingerprint,
+credentials or private keys. These results are user reports, not a remote audit.
 
 ## Runtime requirements
 

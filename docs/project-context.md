@@ -45,18 +45,25 @@ project's backlog or publishable repository material.
   is US$14.40/month before tax including weekly backups. Provisioning and weekly
   backup selection are user reports; no restore test has been recorded.
 
-User-reported deployment evidence through December 6: server SSH identity checked,
-non-root administrator login and sudo succeeded, system updates and reboot
-completed, and the firewall was enabled with startup activation. **Step 16 remains
-unconfirmed:** a fresh administrator SSH connection after firewall activation and
-review of actual firewall rules. Keep existing access; do not disable authentication
-methods before testing a replacement. No remote operations were done for the
-December 7 reconciliation or documentation/baseline work.
+User-reported deployment evidence through December 9: server SSH identity,
+non-root administrator login/sudo, updates and reboot passed. Step 16 now passed:
+a fresh SSH login after firewall activation succeeded; the reported firewall is
+active with incoming denied, outgoing allowed and only TCP 22 allowed inbound
+for IPv4/IPv6. This is reported host-firewall output, not a cloud/network audit.
 
-Production runtime/database installation, application release, domain/HTTPS,
-monitoring alerts, representative capacity and backup restoration remain pending.
-No production gameplay or app publication is verified. Deployment continuation is
-paused until separately resumed; do not restart provisioning.
+Steps 17–19: public-key authentication is enabled; password and keyboard-interactive
+authentication are disabled. The user created an SSH drop-in to set PermitRootLogin
+no, validated with sshd -t, confirmed the effective setting and reloaded ssh
+without errors. A subsequent administrator session returned root from sudo whoami
+and permitrootlogin no from sshd -T. These are user-reported results, not agent
+remote execution. Direct root rejection has not yet been tested.
+
+Current manual checkpoint: Step 20 — test that a new direct root SSH attempt is
+rejected while preserving the working administrator session. Next: inspect runtime
+and service versions before installation. Production runtime/database installation,
+application release, domain/HTTPS, monitoring, capacity and backup restoration
+remain pending. No production gameplay or app publication is verified. The user
+resumed deployment after the reconciliation pause; do not repeat provisioning.
 
 ### Recovery and authorized current work
 
@@ -102,8 +109,8 @@ for commit 8694ac1 on December 9. Consult
 prepared workflow or an in-progress run as success. The following documentation
 commit records remote setup/retrieval and is pushed separately.
 
-Deployment remains paused at Step 16 until resumed. No application behavior,
-firewall, SSH or VPS service changed. Public source publication and database/VPS
+The remote-backup work did not change application behavior, firewall, SSH or VPS
+services. The subsequently resumed manual deployment checkpoint is recorded above. Public source publication and database/VPS
 restoration remain separate decisions/evidence. Downloads source documents remain
 historical snapshots, with the December 7 correction/handoff companion. Do not
 import private Coherence standing details or business-plan tasks into source.
