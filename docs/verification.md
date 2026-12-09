@@ -38,8 +38,8 @@ the reconstructed Word/PDF remain proposed and are not retroactively adopted.
   scenarios are recorded in persistence.md. Physical-phone and manual-copy results
   are user reports, not agent-observed device tests. They do not cover all devices.
 
-The prepared .github/workflows/checks.yml has no verified hosted execution in this
-project. No evidence for other projects' CI execution is imported from an inventory
+At the December 7 reconciliation, .github/workflows/checks.yml had no verified
+hosted execution. Later hosted run evidence is recorded below. No evidence for other projects' CI execution is imported from an inventory
 or spreadsheet. Production gameplay, HTTPS, representative load, backup restoration
 and end-to-end disaster recovery remain unverified. Learning quizzes assess user
 understanding separately from program correctness.
@@ -77,3 +77,28 @@ checks local committed-source restoration, not lost-disk, database or VPS recove
 The subsequent documentation-only commit records this result; it must not be
 misrepresented as another full application validation run. Existing application
 whitespace findings were retained rather than mixing formatting into the baseline.
+
+## Private GitHub source retrieval — December 9, 2026
+
+Private repository: https://github.com/Duonye/draw-off. Authenticated metadata
+confirmed private visibility. The initial two commits were pushed and remote main
+matched local commit `8694ac1d4dcd91b147762d02cb9801ecb43de0c1`. An isolated clone
+from GitHub verified both commits, all 113 source-file Git hashes, clean status
+and absence of private/generated/runtime files. The checkout was removed.
+No dependency installation or application/database operation ran in that clone.
+
+This verifies off-machine source retrieval. It does not recover active games,
+private runtime configuration, completed database history or a working VPS. The
+following documentation-only commit records this result and is pushed separately.
+First hosted workflow: https://github.com/Duonye/draw-off/actions/runs/48303469817.
+A started workflow is not a successful run; its observed outcome is recorded below.
+
+The first hosted run completed successfully on December 9, 2026 for commit
+`8694ac1d4dcd91b147762d02cb9801ecb43de0c1`, using the workflow's Ubuntu runner and
+Node 22.22.0. It executed npm ci, Prisma schema validation, shared/server/web build,
+compiled-runtime smoke, frontend lint, workspace tests and deployment-preflight
+tests. This is the first verified GitHub CI execution for Draw Off; it supersedes
+prior "not run" status only for that commit. The workflow does not run the
+explicit real-PostgreSQL integration command, browser gameplay, hosted app
+acceptance, load testing or disaster restoration. A passing source CI run does
+not deploy or prove the VPS installation. Subsequent pushes have separate runs.

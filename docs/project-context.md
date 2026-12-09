@@ -18,7 +18,7 @@ dependencies and project documentation. npm workspace junctions need to resolve
 within the relocated repository. Open editors, terminals and development
 processes must use the new root after the move.
 
-## Current roadmap checkpoint — December 7, 2026
+## Current roadmap checkpoint — December 9, 2026
 
 [Product rules](product-rules.md) is the authoritative editable specification;
 [verification](verification.md) separates approvals, code and dated evidence.
@@ -38,7 +38,8 @@ project's backlog or publishable repository material.
   recorded passes: 118 regression tests and two PostgreSQL integration tests on
   December 4; six deployment-preflight tests on December 5; build/lint and compiled
   smoke results have separate scope. These are not fresh runs or production proof.
-  GitHub-hosted CI execution remains unverified.
+  GitHub-hosted CI was first triggered December 9; see verification.md for its
+  observed outcome and limits.
 - G: the user selected the VPS learning route and reported a DigitalOcean server
   running in Toronto: Ubuntu 24.04 LTS, 1 vCPU, 2 GB RAM, 50 GB SSD. Reviewed cost
   is US$14.40/month before tax including weekly backups. Provisioning and weekly
@@ -81,18 +82,31 @@ sandboxed clone failed; the successful retry ran outside the sandbox. Windows
 read-only Git pack files required explicit temporary-directory cleanup, which
 completed. No original Git objects were pruned.
 
-A local baseline and local source restoration are now established. Independent
-private backup, public publication and database/VPS restoration remain separate,
-unverified milestones. No remote is configured and no push/publication occurred.
-The companion documentation commit records this evidence after the baseline;
-`git log` distinguishes it from the initial source snapshot. See
-[recovery instructions](deployment.md#source-recovery-baseline).
+The user authorized a private GitHub source backup on December 9. The repository
+https://github.com/Duonye/draw-off was created and its private visibility verified
+through authenticated metadata. `origin` uses its HTTPS Git URL and main tracks
+origin/main. The two reviewed commits were pushed without public publication.
 
-Next: user review of the baseline/documentation result, then resume Step 16 only
-when authorized. Deployment remains paused. No application behavior changed.
-Downloads source documents remain historical snapshots; a dated correction and
-handoff companion identifies their provenance and superseded claims. Do not import
-private Coherence standing details or a business-plan backlog into this repository.
+An isolated clone from GitHub retrieved commit
+`8694ac1d4dcd91b147762d02cb9801ecb43de0c1` and both commits. All 113 source files
+matched their Git blob hashes; checkout status was clean and private/runtime files
+were absent. The disposable checkout was removed. This establishes an independent
+remote source copy and tested source retrieval, not database/VPS restoration,
+production deployment or a guarantee that the current unpushed working tree is
+backed up. Push verified milestones to keep the remote current. Protect account
+access and maintain recovery options; private visibility does not permit secrets.
+
+The first push triggered Project checks on GitHub, which completed successfully
+for commit 8694ac1 on December 9. Consult
+[verification](verification.md) for observed run evidence rather than treating a
+prepared workflow or an in-progress run as success. The following documentation
+commit records remote setup/retrieval and is pushed separately.
+
+Deployment remains paused at Step 16 until resumed. No application behavior,
+firewall, SSH or VPS service changed. Public source publication and database/VPS
+restoration remain separate decisions/evidence. Downloads source documents remain
+historical snapshots, with the December 7 correction/handoff companion. Do not
+import private Coherence standing details or business-plan tasks into source.
 
 ### Local inspected versions
 

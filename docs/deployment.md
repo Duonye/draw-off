@@ -83,7 +83,8 @@ The CI workflow runs the smoke script after its existing build.
 
 The full build and compiled-runtime smoke check passed locally on December 4,
 2026. This is a local protocol check, not a browser, PostgreSQL, TLS, reverse-proxy
-or hosted deployment test. The GitHub-hosted workflow has not been run.
+or hosted deployment test. That December 4 check did not run on GitHub; subsequent hosted CI evidence is
+recorded in verification.md.
 
 ## Hosted acceptance checks
 
@@ -109,7 +110,9 @@ separate decisions. This runbook does not itself perform remote operations.
 
 The December 7 user approval covers reviewed documentation and a local initial
 source commit. It does not authorize pushing, publication, remote backups or
-continuing deployment. A commit is evidence only after `git log -1` shows it.
+continuing deployment. A later December 9 approval authorized the private GitHub
+source backup; it did not authorize public publication or deployment continuation.
+A commit is evidence only after `git log -1` shows it.
 
 Include intended source/tests, workspace manifests and the root lockfile, Prisma
 schema/migrations/tooling, reviewed documentation, credential-free environment
@@ -143,3 +146,18 @@ backup with verified retrieval, database-native backups with a disposable restor
 and a service recovery exercise. Choose recovery point/time and retention targets
 explicitly. A weekly VPS snapshot is not source backup evidence or proof that the
 database can be restored. Never copy production data or secrets into source Git.
+
+### Private remote source copy — December 9, 2026
+
+`origin` is https://github.com/Duonye/draw-off.git; the repository is private and
+main tracks origin/main. The two reviewed commits were pushed, and an isolated
+clone from GitHub verified the 113 source files and their content hashes. This
+is now independent of the development disk, but is not a backup of PostgreSQL,
+private environment settings or the VPS. The subsequent documentation commit
+records this result and is pushed too. Public visibility is a separate decision.
+
+For future approved releases, review `git status`, commit focused verified changes,
+then use a normal `git push`. Check `git ls-remote origin refs/heads/main` against
+`git rev-parse HEAD` and check CI for that exact commit. Do not force-push or upload
+private files as a backup shortcut. Repeat isolated retrieval/restoration as
+needed; do not call an untested database snapshot a verified service backup.

@@ -38,7 +38,8 @@ npm run test:deployment
 
 The build generates Prisma's client before compiling the server. Root tests build
 the shared package first. The GitHub Actions workflow runs the same checks after
-`npm ci`; its hosted run has not yet been verified or published from this checkout.
+`npm ci`; see [verification evidence](docs/verification.md) for hosted run results
+and their limits. The private GitHub source copy is not a public app release.
 The production smoke command builds and starts an isolated compiled backend,
 checks health and both Socket.IO transports, and verifies reconnect/leave behavior.
 It does not use the private database or verify browser/hosted behavior.
