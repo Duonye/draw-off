@@ -62,8 +62,9 @@ restart is not implemented. See [persistence setup](docs/persistence.md).
 [Product rules](docs/product-rules.md) is the authoritative editable specification.
 [Verification](docs/verification.md) distinguishes prior evidence from current
 checks. A VPS is provisioned according to user reports; the app is not yet a
-verified production release. Administrator SSH/firewall checks and the root-login restriction were reported
-verified; a direct root rejection check precedes runtime installation.
+verified production release. Administrator SSH/firewall and root-rejection checks passed according to the user.
+Node/PostgreSQL installation, dedicated database login and service directories are
+reported ready; domain selection and application configuration/migrations are next.
 
 See [project context](docs/project-context.md) and the feature documents under
 `docs/` for approved rules, verification evidence and remaining limitations.

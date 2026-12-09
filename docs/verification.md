@@ -117,3 +117,22 @@ completed. After the fresh administrator login instruction, the user returned
 root from sudo whoami and permitrootlogin no from sshd -T. A direct root rejection
 attempt remains the next check. No agent SSH connection or network audit occurred;
 these reports do not verify application installation or production security.
+
+## User-reported runtime/database preparation — December 9, 2026
+
+Step 20 direct root SSH returned Permission denied (publickey). Inspection showed
+Ubuntu 24.04.5 LTS x86_64, 1.9 GiB total/1.6 GiB available memory and no swap,
+with roughly 46 GB disk free. These are one-time observations, not capacity tests.
+The user installed Node 22.24.0/npm 10.9.9 from NodeSource and PostgreSQL
+19.0 (Ubuntu 19.0-2.pgdg24.04+1) from the official PostgreSQL Apt repository.
+pg_lsclusters showed 19/main online on 5432, and listen_addresses was localhost.
+Dedicated draw_off role/database creation succeeded; psql over 127.0.0.1 with a
+password returned draw_off as both current_user and current_database. This does
+not verify migration privileges, applied schema, archive delivery or history API.
+
+The existing draw-off Linux user has /usr/sbin/nologin, only its own group and
+home mode 750. stat output confirmed the archive directory owner/group draw-off
+with 750, config directory root:draw-off 750, release directory drawadmin:draw-off
+2750. These are reported ownership/mode checks, not an application runtime test.
+No agent remote command, database operation or software installation was performed.
+The next manual step is domain selection before writing production origins.

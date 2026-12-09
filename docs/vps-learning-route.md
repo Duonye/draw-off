@@ -7,13 +7,14 @@ before tax including weekly backups, verified initial/admin SSH, sudo, updates,
 reboot and firewall activation. These are user-reported results, not a fresh
 remote inspection. No production application or restoration is verified.
 
-**Current manual checkpoint: Step 20 — verify a direct root SSH login is rejected.**
-On December 9 the user reported fresh administrator SSH through the firewall and
-its TCP-22-only inbound rules (Step 16), then validated/reloaded PermitRootLogin no
-and retested administrator login/sudo (Steps 17–19). Password and keyboard-interactive
-SSH authentication were already disabled; public-key authentication remains enabled.
-Keep a working administrator session during the negative root-login check. Next
-inspect runtime/service versions; do not repeat provisioning. See
+**Current manual checkpoint: Step 32 — choose a domain/subdomain before writing
+production origins.** Steps 16–20 passed according to the user: new administrator
+SSH/sudo access works, the host firewall allows only TCP 22 inbound, password/
+keyboard-interactive SSH are disabled and direct root SSH was rejected. Subsequent
+user reports verify Node 22.24.0/npm 10.9.9, PostgreSQL 19.0 on localhost, dedicated
+role/database TCP login and the restricted Linux service account/directories.
+Application migrations, runtime configuration, service/proxy, HTTPS, production
+gameplay and restoration are not yet verified. Do not repeat provisioning. See
 [current status](project-context.md) and [deployment](deployment.md).
 
 ## Initial design

@@ -56,14 +56,31 @@ authentication are disabled. The user created an SSH drop-in to set PermitRootLo
 no, validated with sshd -t, confirmed the effective setting and reloaded ssh
 without errors. A subsequent administrator session returned root from sudo whoami
 and permitrootlogin no from sshd -T. These are user-reported results, not agent
-remote execution. Direct root rejection has not yet been tested.
+remote execution. Step 20 subsequently passed: a direct root SSH attempt was
+reported rejected with Permission denied (publickey).
 
-Current manual checkpoint: Step 20 — test that a new direct root SSH attempt is
-rejected while preserving the working administrator session. Next: inspect runtime
-and service versions before installation. Production runtime/database installation,
-application release, domain/HTTPS, monitoring, capacity and backup restoration
-remain pending. No production gameplay or app publication is verified. The user
-resumed deployment after the reconciliation pause; do not repeat provisioning.
+Steps 21–29: the user reported Ubuntu 24.04.5 LTS x86_64, roughly 1.6 GiB available
+memory, 46 GB free disk and no swap at inspection. NodeSource Node 22 repository
+setup completed; Node 22.24.0/npm 10.9.9 are installed under /usr/bin. PostgreSQL's
+official Ubuntu repository provided 19.0-2.pgdg24.04+1; cluster 19/main is online
+on port 5432 and listen_addresses is localhost. Dedicated draw_off role/database
+creation succeeded and a password-authenticated TCP query returned draw_off for
+both current_user/current_database. This verifies login, not migrations or app
+persistence. Runtime patch versions differ from the locally tested environment.
+
+Steps 30–31: the existing Linux draw-off service account has nologin shell, only
+its own group and home /var/lib/draw-off owned draw-off:draw-off with mode 750.
+The user verified /var/lib/draw-off/archives as draw-off:draw-off 750,
+/etc/draw-off as root:draw-off 750 and /srv/draw-off as drawadmin:draw-off 2750.
+These identities are separate from the PostgreSQL draw_off role. No credentials
+are recorded here. All server findings are user reports, not agent remote checks.
+
+Current manual checkpoint: Step 32 — choose the production domain/subdomain
+before writing final origin settings. Next: private runtime configuration,
+application checkout/build, schema migrations, service manager and reverse proxy.
+No domain or production hostname has yet been selected. HTTPS, monitoring,
+capacity and backup restoration remain pending. No production gameplay or app
+publication is verified; do not repeat provisioning or previous setup steps.
 
 ### Recovery and authorized current work
 

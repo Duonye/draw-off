@@ -4,18 +4,23 @@ Status — December 9, 2026: VPS provisioning and initial OS/security setup were
 reported by the user; see [current status](project-context.md). The DigitalOcean
 server is in Toronto, Ubuntu 24.04 LTS, 1 vCPU / 2 GB / 50 GB SSD, at a reviewed
 US$14.40/month before tax including weekly backups. This does not establish
-capacity or a working backup. Application deployment, production database, HTTPS
+capacity or a working backup. The user has since verified PostgreSQL installation
+and dedicated-role TCP login; application schema migrations, deployment, HTTPS
 and hosted gameplay remain unverified.
 
-**Current stopping point: Step 20 — verify direct root SSH rejection.** The user
-reported Step 16 passed: fresh administrator SSH works through the active host
-firewall, whose only inbound allow rules are TCP 22 over IPv4/IPv6. Subsequent
-reported checks confirmed key authentication enabled, password/keyboard-interactive
-authentication disabled, validated PermitRootLogin no, successful ssh reload and
-fresh administrator sudo access. Direct root rejection remains untested.
-Keep the working administrator session open during that test. Next inspect runtime
-versions before installation. This runbook contains no live server IP, fingerprint,
-credentials or private keys. These results are user reports, not a remote audit.
+**Current stopping point: Step 32 — select the production domain/subdomain before
+final origin configuration.** The user reported fresh administrator SSH/firewall
+checks, validated/reloaded PermitRootLogin no and a successful negative root-login
+test. Node 22.24.0/npm 10.9.9 and PostgreSQL 19.0 are installed. PostgreSQL listens
+on localhost; dedicated draw_off TCP login succeeds. No application migration or
+persistence test has run on the VPS.
+
+The Linux draw-off service account has a nologin shell and no extra groups.
+Verified directory ownership/modes: /var/lib/draw-off/archives draw-off:draw-off 750;
+/etc/draw-off root:draw-off 750; /srv/draw-off drawadmin:draw-off 2750. Final runtime
+configuration, service/proxy, domain and HTTPS remain to be set up. These are
+user-reported results, not a remote audit. This runbook contains no live server IP,
+SSH fingerprint, credentials or private keys. Keep database port 5432 private.
 
 ## Runtime requirements
 
