@@ -8,17 +8,21 @@ reboot and firewall activation. These are user-reported results, not a fresh
 remote inspection. That earlier checkpoint did not verify application hosting or restoration;
 subsequent initial HTTPS evidence is qualified below.
 
-**Current manual checkpoint: Step 63 — token-free history URL in a fresh private
-browser context.** Initial HTTPS deployment was followed by user-reported PC/phone
+**Current manual checkpoint: Step 69 — host firewall review and external port
+exposure checks.** Initial HTTPS deployment was followed by user-reported PC/phone
 lobby/reconnect checks, a five-round cycle, a controlled two-player sudden-death
 win (15–13), refresh preservation and host/guest history including direct copied-
 link new-tab refresh. A reported accumulation concern was reconciled against the
 supplied row (previous Total 3 + Round 1 = Total 4); no bug fix was needed.
 
 This is selected user-reported hosted coverage, not an agent-observed browser run
-or comprehensive release certification. API rejection without credentials,
-controlled restart/history retrieval, actual port exposure, forced transports,
-three-player voting, monitoring/capacity and backup restoration remain pending.
+or comprehensive release certification. Subsequent missing/invalid-credential API
+checks returned generic 404 for metadata and round history. A backend restart in
+a user-confirmed inactive-game window briefly returned 502, then recovered; both
+PC and phone reopened/refreshed the saved 15–13 history and round images/results.
+Actual port exposure, forced transports, three-player voting, monitoring/capacity
+and database/VPS backup restoration remain pending. Active-game restart recovery
+is not implemented; the history check does not establish disaster recovery.
 See [current status](project-context.md), [verification](verification.md) and
 [deployment](deployment.md). Preserve live rooms during remaining checks.
 

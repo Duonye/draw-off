@@ -65,9 +65,10 @@ checks. A VPS is provisioned according to user reports; the app is not yet a
 verified production release. The user reported a successful VPS build, applied
 Prisma migrations, enabled/active backend, and Caddy HTTPS health response from
 the VPS. Subsequent user-reported PC/phone checks cover lobby/reconnect, five
-rounds, a 15–13 sudden-death win and private history/link refresh. Authorization,
-restart/recovery, broader gameplay/security and operational acceptance remain
-pending; see the exact checkpoint and limits below.
+rounds, a 15–13 sudden-death win and private history/link refresh. Missing/invalid-token API rejection and saved-history survival across one backend
+restart were also reported successful on both devices. Port exposure, broader
+gameplay/security, database/VPS restoration and operational acceptance remain
+pending; active games still do not survive restart.
 
 See [project context](docs/project-context.md) and the feature documents under
 `docs/` for approved rules, verification evidence and remaining limitations.

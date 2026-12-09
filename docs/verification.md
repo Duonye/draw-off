@@ -197,3 +197,25 @@ query was performed. This does not establish unauthenticated API rejection,
 three-player voting, forced transport coverage, active-game restart recovery,
 backup restoration, load or a complete security audit. Next verify token-free
 browser history gating, then API authorization and safely scoped recovery checks.
+
+## User-reported history authorization and backend restart — December 9, 2026
+
+Step 63: a token-free history address in a fresh private context showed the access
+prompt. Steps 64–65: both /api/history/:id and /api/history/:id/rounds/1 returned
+HTTP 404 with Cache-Control no-store, Referrer-Policy no-referrer and the generic
+unavailable/invalid-link error without authorization. Both also returned that
+response with a deliberately synthetic invalid token. An initial duplicate pasted
+metadata request did not verify the round endpoint; a subsequent explicit round
+request supplied that missing evidence. No real token is recorded in source.
+
+Steps 66–68: user confirmed the test game finished, no other active testers/games,
+and a saved private link before restarting draw-off.service. Service active and
+initial public HTTPS health 502 were reported; a later retry returned status ok.
+No timing or underlying readiness cause was measured. PostgreSQL/Caddy were not
+part of the instructed restart. The user explicitly confirmed PC and phone both
+retained Tester 15–13 saved history, round-one/extra-round artwork/results and
+refresh access afterward. This tests already-completed database history after
+one backend-process restart; it does not exercise a pending archive during outage,
+full-machine restart, active-room recovery, database restore or disk-loss recovery.
+No new agent browser, HTTP or database check was run for these reported results.
+Next: host firewall/external port exposure review, then remaining scoped acceptance.

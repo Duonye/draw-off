@@ -126,14 +126,30 @@ private link also matched and survived refresh. The user explicitly confirmed
 direct clipboard copying, not the manual fallback. These are user-observed browser
 results, not new agent browser execution or a comprehensive release audit.
 
-Current manual checkpoint: Step 63 — token-free history URL in a fresh private
-browser context. Then verify unauthenticated API rejection, plan controlled
-restart/retrieval only when active games will not be interrupted, and review
-network exposure/remaining acceptance checks. Browser UI gating does not itself
-prove server authorization. Monitoring, capacity, database backup restoration,
-three-player hosted voting and explicitly forced polling/WebSocket checks remain
-pending. Source retrieval and prior local tests have separate scopes. Do not
-repeat provisioning or claim active-game restart recovery.
+Steps 63–68 (user-reported, December 9): a token-free history URL in a fresh
+private browser context showed the private-link prompt. From PC PowerShell, both
+metadata and round-one history endpoints rejected missing credentials with 404,
+no-store and the generic unavailable/invalid-link message. Both endpoints also
+rejected a synthetic invalid bearer token with the same response. Valid participant
+links had already succeeded; no private tokens or history URLs are stored here.
+
+After confirming a saved private link and no active games/other testers, the user
+restarted only the backend. It reported active; the immediate HTTPS health request
+returned 502, then a retry returned status ok. This is consistent with startup
+readiness delay; its timing/cause were not independently measured. PostgreSQL and
+Caddy were not instructed to restart. The user explicitly confirmed both PC and
+phone could reopen the saved 15–13 game, view round one/extra-round drawings and
+results and refresh successfully after the backend restart. This verifies completed
+history survival across that process restart, not active-game recovery, database
+restore, disk-loss recovery or a boot/dependency readiness guarantee.
+
+Current manual checkpoint: Step 69 — inspect the host firewall after public HTTPS
+activation, then check backend/database port reachability from outside the VPS.
+Next remaining acceptance work includes forced polling/WebSocket checks,
+three-player hosted voting, monitoring, capacity and database backup restoration.
+The source retrieval test and prior local simulations remain separately scoped.
+Do not repeat completed tests or restart while players are active. These deployment
+results were supplied by the user, not agent remote administration/browser tests.
 
 ### Recovery and authorized current work
 

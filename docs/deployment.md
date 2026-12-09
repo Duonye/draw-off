@@ -6,14 +6,15 @@ The selected VPS remains Toronto Ubuntu 24.04 LTS, 1 vCPU / 2 GB / 50 GB SSD at
 US$14.40/month before tax including weekly backups. This does not establish
 capacity or a tested backup. See [current status](project-context.md).
 
-**Current stopping point: Step 63 — test a token-free history URL in a fresh
-private browser context.** The user subsequently confirmed PC frontend loading,
-PC/phone lobby synchronization, temporary-disconnect warnings/controls and
-same-player restoration, five-round advancement to sudden death, a 15–13
-single-guesser extra-round win, phone refresh and both participants' saved history.
-Direct private-link copying and a new-tab open/refresh also passed by user report.
-Unauthenticated API rejection, controlled restart/retrieval and broader hosted
-coverage remain pending. Do not restart with active games; live state is volatile.
+**Current stopping point: Step 69 — review host firewall and external backend/
+database port exposure.** Selected hosted PC/phone gameplay/history checks passed
+by user report, followed by token-free browser gating and missing/invalid-token
+404 responses from metadata and round history endpoints. In a confirmed inactive-
+game window, a backend restart briefly produced 502, then HTTPS health recovered.
+Both PC and phone reopened the same saved 15–13 result, round-one/extra-round
+images/results and retained access after refresh. This is completed-history process-
+restart survival, not live-game recovery or a tested database/VPS restore. Do not
+restart with active games; live state remains volatile.
 Node 22.24.0/npm 10.9.9, PostgreSQL 19.0 and Caddy 2.11.9 are installed. The clean
 VPS source checkout was 75e2161; later local commits update documentation only.
 
