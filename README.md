@@ -62,9 +62,10 @@ restart is not implemented. See [persistence setup](docs/persistence.md).
 [Product rules](docs/product-rules.md) is the authoritative editable specification.
 [Verification](docs/verification.md) distinguishes prior evidence from current
 checks. A VPS is provisioned according to user reports; the app is not yet a
-verified production release. Administrator SSH/firewall and root-rejection checks passed according to the user.
-Node/PostgreSQL installation, dedicated database login and service directories are
-reported ready; domain selection and application configuration/migrations are next.
+verified production release. The user reported a successful VPS build, applied
+Prisma migrations, enabled/active backend, and Caddy HTTPS health response from
+the VPS. External browser/gameplay/history acceptance and restoration remain
+pending; the next check is the HTTPS home page from the user's PC.
 
 See [project context](docs/project-context.md) and the feature documents under
 `docs/` for approved rules, verification evidence and remaining limitations.

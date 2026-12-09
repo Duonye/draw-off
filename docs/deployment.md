@@ -1,26 +1,35 @@
 # Deployment preparation
 
-Status — December 9, 2026: VPS provisioning and initial OS/security setup were
-reported by the user; see [current status](project-context.md). The DigitalOcean
-server is in Toronto, Ubuntu 24.04 LTS, 1 vCPU / 2 GB / 50 GB SSD, at a reviewed
+Status — December 9, 2026: user-reported initial deployment now has a running
+Node backend, migrated PostgreSQL schema, staged frontend and Caddy HTTPS proxy.
+The selected VPS remains Toronto Ubuntu 24.04 LTS, 1 vCPU / 2 GB / 50 GB SSD at
 US$14.40/month before tax including weekly backups. This does not establish
-capacity or a working backup. The user has since verified PostgreSQL installation
-and dedicated-role TCP login; application schema migrations, deployment, HTTPS
-and hosted gameplay remain unverified.
+capacity or a tested backup. See [current status](project-context.md).
 
-**Current stopping point: Step 32 — select the production domain/subdomain before
-final origin configuration.** The user reported fresh administrator SSH/firewall
-checks, validated/reloaded PermitRootLogin no and a successful negative root-login
-test. Node 22.24.0/npm 10.9.9 and PostgreSQL 19.0 are installed. PostgreSQL listens
-on localhost; dedicated draw_off TCP login succeeds. No application migration or
-persistence test has run on the VPS.
+**Current stopping point: Step 54 — verify the HTTPS frontend from the user's PC.**
+The user reported successful health JSON over HTTPS from the VPS with certificate
+verification enabled, not an independent external-browser or gameplay result.
+Node 22.24.0/npm 10.9.9, PostgreSQL 19.0 and Caddy 2.11.9 are installed. The clean
+VPS source checkout was 75e2161; later local commits update documentation only.
 
-The Linux draw-off service account has a nologin shell and no extra groups.
-Verified directory ownership/modes: /var/lib/draw-off/archives draw-off:draw-off 750;
-/etc/draw-off root:draw-off 750; /srv/draw-off drawadmin:draw-off 2750. Final runtime
-configuration, service/proxy, domain and HTTPS remain to be set up. These are
-user-reported results, not a remote audit. This runbook contains no live server IP,
-SSH fingerprint, credentials or private keys. Keep database port 5432 private.
+Verified by user reports: root SSH rejection, administrator access, localhost-only
+PostgreSQL, dedicated draw_off TCP login, production build and preflight, applied
+migrations and table ownership. The systemd draw-off service is enabled/active.
+Private server.env is root-owned 600; service EnvironmentFile injection avoids
+copying secrets into the checkout. The Linux service account is non-login and
+separate from its database role. Persist archives under /var/lib/draw-off/archives;
+keep private runtime configuration in /etc/draw-off, source in /srv/draw-off and
+only built frontend files in /var/www/draw-off. The latter is root-owned/caddy-
+readable; Caddy cannot serve the source/private configuration through that root.
+
+Caddy proxies /socket.io and descendants, /api and descendants, and /health to
+127.0.0.1:3001 without prefix stripping. Other requests use file_server on the
+frontend directory; hash-based application navigation needs no path rewrite.
+Caddy configuration validated and the user formatted/reloaded it after allowing
+TCP 80/443. Do not open backend 3001 or PostgreSQL 5432. Firewall/off-server
+acceptance, both Socket.IO transports, browser gameplay, private history,
+monitoring and restoration still require verification. This records user output,
+not a remote audit, and contains no private credentials, keys or live server IP.
 
 ## Runtime requirements
 

@@ -75,12 +75,38 @@ The user verified /var/lib/draw-off/archives as draw-off:draw-off 750,
 These identities are separate from the PostgreSQL draw_off role. No credentials
 are recorded here. All server findings are user reports, not agent remote checks.
 
-Current manual checkpoint: Step 32 — choose the production domain/subdomain
-before writing final origin settings. Next: private runtime configuration,
-application checkout/build, schema migrations, service manager and reverse proxy.
-No domain or production hostname has yet been selected. HTTPS, monitoring,
-capacity and backup restoration remain pending. No production gameplay or app
-publication is verified; do not repeat provisioning or previous setup steps.
+Steps 32–53 (user-reported, December 9): a Duck DNS hostname resolves to the VPS.
+Private /etc/draw-off/server.env is root:root 600; its service-context preflight
+and read-only database connection check passed without displaying values. A
+repository-specific read-only GitHub deploy key authenticated. The VPS cloned
+main at 75e2161 cleanly, installed locked dependencies, and built shared/server/web
+with the selected HTTPS origin. Both reviewed Prisma migrations applied; Game,
+GameRound, GameAccess and _prisma_migrations are owned by draw_off.
+
+The systemd backend service validates, is enabled/active and responds to local
+HTTP health. It runs as draw-off, reads the private EnvironmentFile and permits
+persistent writes under /var/lib/draw-off with read-only system/home protections.
+The installation reported nine moderate development-inclusive advisories;
+`npm audit --omit=dev` reported zero known production-dependency vulnerabilities.
+The nine remaining advisories have not been individually resolved or fully assessed.
+
+Caddy 2.11.9 was installed from its official stable repository and reported active.
+The built frontend alone was copied to /var/www/draw-off, owned root:caddy and
+readable by Caddy. Validated routing proxies /socket.io, /api and /health without
+stripping paths, with remaining requests served from the static directory. TCP
+80/443 were allowed, Caddy was reloaded, and the user reported successful HTTPS
+health JSON from the VPS using normal certificate verification. This is initial
+public-facing infrastructure, not a verified multiplayer release or external-
+client browser result. No backend/database firewall ports were deliberately opened;
+actual firewall review and off-server port checks remain acceptance work.
+
+Current manual checkpoint: Step 54 — open the HTTPS frontend from the user's PC
+and inspect home-screen loading/certificate behavior. Then test external clients,
+both Socket.IO transports, gameplay/private history and failure handling. No new
+agent browser, remote administration or production database test occurred in this
+documentation update. Runtime hostname/credentials/private keys stay outside the
+source inventory. Monitoring, capacity and database/VPS restoration remain pending;
+source retrieval evidence is separate. Do not repeat earlier provisioning/setup.
 
 ### Recovery and authorized current work
 

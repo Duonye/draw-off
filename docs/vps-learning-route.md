@@ -5,17 +5,19 @@ reported successful DigitalOcean provisioning. Confirmed in conversation through
 December 6: Toronto, Ubuntu 24.04 LTS, 1 vCPU / 2 GB RAM / 50 GB SSD, US$14.40/month
 before tax including weekly backups, verified initial/admin SSH, sudo, updates,
 reboot and firewall activation. These are user-reported results, not a fresh
-remote inspection. No production application or restoration is verified.
+remote inspection. That earlier checkpoint did not verify application hosting or restoration;
+subsequent initial HTTPS evidence is qualified below.
 
-**Current manual checkpoint: Step 32 — choose a domain/subdomain before writing
-production origins.** Steps 16–20 passed according to the user: new administrator
-SSH/sudo access works, the host firewall allows only TCP 22 inbound, password/
-keyboard-interactive SSH are disabled and direct root SSH was rejected. Subsequent
-user reports verify Node 22.24.0/npm 10.9.9, PostgreSQL 19.0 on localhost, dedicated
-role/database TCP login and the restricted Linux service account/directories.
-Application migrations, runtime configuration, service/proxy, HTTPS, production
-gameplay and restoration are not yet verified. Do not repeat provisioning. See
-[current status](project-context.md) and [deployment](deployment.md).
+**Current manual checkpoint: Step 54 — verify the HTTPS frontend from the user's
+PC.** Steps 32–53 were reported successful: hostname/DNS, private configuration,
+read-only deploy key and clean VPS clone at 75e2161, locked dependency install,
+production build, service-context preflight/database login, both Prisma migrations
+and table ownership, systemd backend enabled/active/local health, Caddy 2.11.9,
+static frontend permissions and validated proxy routing. After allowing TCP 80/443
+and reloading Caddy, HTTPS health returned success from the VPS without bypassing
+certificate checks. External browser/gameplay, history, port exposure, monitoring,
+capacity and restoration are not established. See [current status](project-context.md)
+and [deployment](deployment.md); do not repeat provisioning or earlier steps.
 
 ## Initial design
 

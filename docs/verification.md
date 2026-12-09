@@ -136,3 +136,31 @@ with 750, config directory root:draw-off 750, release directory drawadmin:draw-o
 2750. These are reported ownership/mode checks, not an application runtime test.
 No agent remote command, database operation or software installation was performed.
 The next manual step is domain selection before writing production origins.
+
+## User-reported initial HTTPS deployment — December 9, 2026
+
+Steps 32–53: selected Duck DNS hostname resolved to the expected VPS address.
+server.env stat returned root:root 600. A repository-specific deploy key was added
+without write access, authenticated to GitHub and cloned main cleanly at 75e2161.
+`npm ci --include=dev` succeeded (nine moderate advisories); the production-only
+audit reported zero vulnerabilities. Those are separate scopes, not a complete
+security audit or resolution of the development-inclusive advisories.
+
+The HTTPS-origin build generated Prisma 7.10.1 and compiled shared/server/web
+successfully under VPS Node 22.24.0/npm 10.9.9. Transient systemd checks as draw-off
+reported preflight success and database login success. migrate deploy reported
+both checked-in migrations applied; pg_tables showed Game, GameRound, GameAccess
+and _prisma_migrations owned by draw_off. These are actual reported production
+schema writes, not the local transactional integration-test results.
+
+The permanent backend unit validated, reported enabled/active, and local health
+returned status ok. Caddy 2.11.9 reported active. Built static files were staged
+outside source/private configuration and the caddy user could read index.html.
+The site configuration validated; a formatting warning was addressed with fmt.
+After allowing TCP 80/443 and reloading, curl over the public HTTPS hostname from
+the VPS returned backend health JSON with certificate checking enabled. No
+external-client browser test, live Socket.IO flow or history archive write is
+established by that health response. Backend/database port closure still needs
+final firewall/off-server review. The next check is the home page from the user's
+PC; gameplay/history, alerts, load and restoration remain pending. All results
+here were supplied by the user; no agent remote operation or browser test ran.
