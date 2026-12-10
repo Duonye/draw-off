@@ -249,3 +249,31 @@ The sandbox attempt failed, and the network-enabled retry outside it succeeded.
 This demonstrates both proxy transport paths from that PC, not application actions
 under each transport, a phone/browser matrix, load or a comprehensive audit.
 Database backup/restore and monitoring remain separate pending acceptance work.
+
+## User-reported logical backup/restore and off-server copy — December 9, 2026
+
+Steps 75–83: pg_dump 19.0 matched the installed server; size query returned 9375 kB
+and filesystem inspection about 44 GB free. A protected custom dump was 958239
+bytes, root:drawadmin 640; archive index listing succeeded. A template0 database
+named draw_off_restore_check, owned by postgres with PUBLIC CONNECT revoked, was
+restored with exit-on-error/single-transaction/no-owner/no-privileges options.
+Both databases returned identical ordered table fingerprints and counts:
+Game 2, GameRound 12, GameAccess 4, _prisma_migrations 2. The query set UTC and
+hashed canonical row JSON then aggregated row hashes in primary-key order. This
+is a content-comparison check, not an adversarial cryptographic signature test.
+
+GnuPG AES256 encryption used an interactively entered separate passphrase with
+symmetric caching disabled. A PC SCP download into a local backup folder outside
+Git matched the encrypted file's SHA-256. Fresh decryption through a checksum
+pipeline reproduced the original dump checksum without displaying/saving another
+plaintext copy. The PC file was not itself restored into a PC database; byte-
+identity of the encrypted files links the transfer and VPS decryption checks.
+The disposable restore DB was dropped and a follow-up query returned only live
+draw_off. Both backup files were retained. No private data, tokens, dump bytes,
+passphrase or private backup inventory is included in the repository.
+
+These are user reports, not agent remote execution. Scope: one-time snapshot,
+existing server/roles and a separate PC copy. No full VPS rebuild, global-role or
+configuration restore, pending-spool disaster recovery, scheduled backup/retention,
+measured recovery objectives or live-game recovery is established. Next capture
+service/resource baseline and decide operational upkeep with explicit targets.

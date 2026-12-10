@@ -27,6 +27,8 @@ npm-debug.log*
 *.bundle
 *.dump
 *.backup
+*.dump.gpg
+*.backup.gpg
 
 # Operating-system metadata
 .DS_Store

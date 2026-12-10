@@ -168,13 +168,36 @@ were closed; no rooms/game events were created. The sandbox attempt failed;
 the retry with network access outside the sandbox succeeded. This is protocol
 connectivity, not a browser/phone transport matrix or live gameplay test.
 
-Current manual checkpoint: Step 75 — inspect PostgreSQL backup tooling, database
-size and available backup disk before creating a protected backup and restoring
-into an isolated disposable database. No dump/restore or new remote administration
-has occurred for this checkpoint. Keep backups outside source and preserve active
-rooms. Monitoring/alerts, capacity, backup/off-server retention and restoration
-still need scoped work; source retrieval and history after process restart are
-separate evidence. Do not claim active-game restart recovery or a completed audit.
+Steps 75–83 (user-reported, December 9): PostgreSQL 19 pg_dump matched the server;
+initial database size was 9375 kB and backup storage had about 44 GB available.
+A custom-format dump was created outside source with owner root:drawadmin/mode
+640, 958239 bytes, and a readable archive index. An isolated template0 database
+owned by postgres had PUBLIC connection access revoked, then pg_restore completed
+with exit-on-error/single-transaction/no-owner/no-privileges options.
+
+The live and restored databases matched row counts and ordered content fingerprints
+for Game (2), GameRound (12), GameAccess (4) and _prisma_migrations (2). Fingerprints
+were computed without printing game records. This checks that snapshot on the same
+PostgreSQL installation; it does not establish application ownership/grants on a
+new server, whole-VPS recovery, or active-game recovery.
+
+The archive was encrypted with AES256 using a separately entered backup passphrase.
+An encrypted copy was transferred over SSH to a PC folder outside Git and its
+SHA-256 matched the VPS encrypted file. A fresh passphrase/decryption check with
+symmetric caching disabled reproduced the plaintext archive checksum without
+saving/displaying another plaintext copy. The transfer and decryption checks were
+separate: no restore ran directly on the PC. The disposable test database was
+removed; the subsequent query showed only live draw_off. Both backup files were
+retained, and no backup/passphrase/private data was added to source.
+
+Current manual checkpoint: Step 84 — inspect current service states, automatic
+restart counters, memory and disk before deciding alert and backup-upkeep policy.
+This was a one-time drill, not scheduled backups/retention, measured recovery
+point/time, independent fresh-machine recovery, or a full security audit. Private
+configuration and pending spool need a separate recovery policy; completed-history
+backup and GitHub source retrieval do not cover those assets. Preserve live rooms;
+no new agent remote command, database query, service restart or dump occurred in
+this documentation update. Do not repeat completed setup steps.
 
 ### Recovery and authorized current work
 

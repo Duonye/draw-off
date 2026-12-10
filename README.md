@@ -66,9 +66,11 @@ verified production release. The user reported a successful VPS build, applied
 Prisma migrations, enabled/active backend, and Caddy HTTPS health response from
 the VPS. Subsequent user-reported PC/phone checks cover lobby/reconnect, five
 rounds, a 15–13 sudden-death win and private history/link refresh. Missing/invalid-token API rejection and saved-history survival across one backend
-restart were also reported successful on both devices. Port exposure, broader
-gameplay/security, database/VPS restoration and operational acceptance remain
-pending; active games still do not survive restart.
+restart were also reported successful on both devices. Selected port-exposure and three-player voting checks also passed by user report;
+both forced HTTPS transports were checked separately. A one-time logical database
+restore and encrypted off-server copy/decryption check passed by user report.
+Recurring backups, full VPS recovery, monitoring/capacity and broader acceptance
+remain pending; active games still do not survive restart.
 
 See [project context](docs/project-context.md) and the feature documents under
 `docs/` for approved rules, verification evidence and remaining limitations.

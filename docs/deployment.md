@@ -13,8 +13,9 @@ API credentials, history survival after a backend restart, firewall policy,
 external private-port rejection and a three-player voting/scoring scenario.
 The agent separately verified forced WebSocket/polling HTTPS connectivity using
 temporary clients without room/game events. This is not full release certification.
-Do not restart with active games; live state remains volatile. Database/VPS backup
-restoration, monitoring and capacity remain distinct operational checks.
+Do not restart with active games; live state remains volatile. The one-time logical database backup/restore drill is recorded below; whole-VPS
+restoration, recurring backup policy, monitoring and capacity remain distinct
+operational checks.
 Node 22.24.0/npm 10.9.9, PostgreSQL 19.0 and Caddy 2.11.9 are installed. The clean
 VPS source checkout was 75e2161; later local commits update documentation only.
 
@@ -165,10 +166,11 @@ prove a build in a fresh environment, restore PostgreSQL, recover a lost disk or
 reconstruct a working VPS. A later dependency/build check may download packages
 and execute install scripts; explain and authorize those impacts first.
 
-Next recovery milestones require separate scope: an independent private source
-backup with verified retrieval, database-native backups with a disposable restore,
-and a service recovery exercise. Choose recovery point/time and retention targets
-explicitly. A weekly VPS snapshot is not source backup evidence or proof that the
+Subsequent sections record the independent private source retrieval and one-time
+logical database restore drill. Remaining recovery milestones include recurring
+backup/off-server retention, private configuration and pending spool coverage,
+and a fresh-machine/service recovery exercise. Choose recovery point/time and
+retention targets explicitly. A weekly VPS snapshot is not source backup evidence or proof that the
 database can be restored. Never copy production data or secrets into source Git.
 
 ### Private remote source copy — December 9, 2026
@@ -185,3 +187,46 @@ then use a normal `git push`. Check `git ls-remote origin refs/heads/main` again
 `git rev-parse HEAD` and check CI for that exact commit. Do not force-push or upload
 private files as a backup shortcut. Repeat isolated retrieval/restoration as
 needed; do not call an untested database snapshot a verified service backup.
+
+## Logical database backup and restore drill — December 9, 2026
+
+The user reported a protected custom-format archive of the dedicated draw_off
+PostgreSQL 19 database. The backup directory is /var/backups/draw-off, root-owned
+with drawadmin group read/traverse only; dump files are root:drawadmin 640.
+Creation uses a new .partial file, checks command success and archive index,
+then renames it to the final name without overwriting an existing backup. Never
+write the dump or private runtime configuration into the source checkout/web root.
+
+The disposable target draw_off_restore_check was created from template0 with
+postgres ownership; CONNECT was revoked from PUBLIC before restoring. A root shell
+opened the protected dump and supplied it on standard input to pg_restore running
+as postgres. Options were --exit-on-error --single-transaction --no-owner
+--no-privileges --dbname=draw_off_restore_check. The live database was not a restore
+target. Those options intentionally do not demonstrate application ownership or
+restoration of production grants. Always review the exact target before a restore;
+never use a reset/clean operation against the live database for a drill.
+
+Read-only comparison of Game, GameRound, GameAccess and _prisma_migrations showed
+matching counts and ordered content fingerprints with timezone UTC. Counts were
+2 / 12 / 4 / 2 respectively. This validates that snapshot's restored data/schema
+on the existing PostgreSQL server, not recovery of an entire missing machine.
+If live writes occur after a dump, equality against the later live database is
+not required; investigate snapshot timing rather than overwriting production.
+
+The dump was symmetrically encrypted with GnuPG AES256, using a separate private
+passphrase entered interactively and symmetric caching disabled. An encrypted
+copy was transferred with strict SSH host verification to a PC backup directory
+outside source; SHA-256 matched the VPS encrypted file. A subsequent passphrase-
+based decryption streamed into SHA-256 and matched the already-restored plaintext
+archive. No additional plaintext file was created. Record private copy locations,
+checksums and passphrase-recovery arrangements outside publishable source. Never
+put the passphrase in CLI arguments, logs, Git or the same backup folder.
+
+After successful verification, only the disposable database was dropped. The user
+verified that live draw_off remained and retained both protected backup files.
+This drill was manual and one-time: it does not create backup automation, retention,
+alerts or a measured recovery guarantee. The dump excludes global roles, private
+server.env, infrastructure setup and uncommitted spool records. Future full recovery
+needs source/runtime installation, reviewed roles/permissions, secret regeneration
+or recovery, database restore and application/history acceptance. Active games are
+not recoverable. A weekly provider snapshot is a separate, untested restore path.

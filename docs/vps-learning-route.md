@@ -20,8 +20,10 @@ voting/review order and displayed scoring. Most are user reports. Separate agent
 protocol checks forced WebSocket and polling through HTTPS without game mutations.
 
 This does not establish active-game restart recovery, a complete gameplay/network
-matrix, capacity, monitoring readiness or database/VPS disaster restoration. The
-next recovery work prepares a protected backup and isolated database restore.
+matrix, capacity, monitoring readiness or database/VPS disaster restoration. The user subsequently completed a protected logical database restore drill,
+encrypted PC copy/checksum verification, decryption-content verification and
+disposable-target cleanup; see verification.md. This is not a full server rebuild
+or recurring backup policy. Operational baseline/alerts and backup upkeep are next.
 Do not repeat provisioning or interrupt active rooms during later operations.
 
 ## Initial design
