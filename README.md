@@ -39,7 +39,7 @@ npm run test:deployment
 The build generates Prisma's client before compiling the server. Root tests build
 the shared package first. The GitHub Actions workflow runs the same checks after
 `npm ci`; see [verification evidence](docs/verification.md) for hosted run results
-and their limits. The private GitHub source copy is not a public app release.
+and their limits. The source repository is public. Source visibility alone does not establish a verified hosted release.
 The production smoke command builds and starts an isolated compiled backend,
 checks health and both Socket.IO transports, and verifies reconnect/leave behavior.
 It does not use the private database or verify browser/hosted behavior.
@@ -61,10 +61,10 @@ restart is not implemented. See [persistence setup](docs/persistence.md).
 
 [Product rules](docs/product-rules.md) is the authoritative editable specification.
 [Verification](docs/verification.md) distinguishes prior evidence from current
-checks. A VPS is provisioned according to user reports; the app is not yet a
-verified production release. The user reported a successful VPS build, applied
+checks. A VPS is provisioned according to reports from Daniel; the app is not yet a
+verified production release. Daniel reported a successful VPS build, applied
 Prisma migrations, enabled/active backend, and Caddy HTTPS health response from
-the VPS. Subsequent user-reported PC/phone checks cover lobby/reconnect, five
+the VPS. Subsequent manually reported PC/phone checks cover lobby/reconnect, five
 rounds, a 15–13 sudden-death win and private history/link refresh. Missing/invalid-token API rejection and saved-history survival across one backend
 restart were also reported successful on both devices. Selected port-exposure and three-player voting checks also passed by user report;
 both forced HTTPS transports were checked separately. A one-time logical database

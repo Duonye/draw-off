@@ -4,7 +4,7 @@ The user selected this learning route on December 5, 2026 and subsequently
 reported successful DigitalOcean provisioning. Confirmed in conversation through
 December 6: Toronto, Ubuntu 24.04 LTS, 1 vCPU / 2 GB RAM / 50 GB SSD, US$14.40/month
 before tax including weekly backups, verified initial/admin SSH, sudo, updates,
-reboot and firewall activation. These are user-reported results, not a fresh
+reboot and firewall activation. These are manually reported results, not a fresh
 remote inspection. That earlier checkpoint did not verify application hosting or restoration;
 subsequent initial HTTPS evidence is qualified below.
 
@@ -16,7 +16,7 @@ Selected hosted checks cover PC/phone lobby/reconnection, five two-player rounds
 a 15–13 sudden-death ending and history/clipboard/refresh, token-free browser gating,
 missing/invalid API rejection, completed history after a controlled backend restart,
 host firewall and external private-port rejection. One three-player round verified
-voting/review order and displayed scoring. Most are user reports. Separate agent
+voting/review order and displayed scoring. Most are reports from Daniel. Separate agent
 protocol checks forced WebSocket and polling through HTTPS without game mutations.
 
 This does not establish active-game restart recovery, a complete gameplay/network
@@ -82,7 +82,7 @@ loss requires separate backups. A disk snapshot is not evidence of a tested
 database restore. Deploy while rooms are inactive until live-room recovery exists.
 
 No Docker or multi-server rewrite is required for the initial learning path.
-Initial host setup has the user-reported evidence above; application hosting and
+Initial host setup has the manually reported evidence above; application hosting and
 release acceptance remain unverified. See [deployment preparation](deployment.md)
 for the existing build, smoke check, preflight and hosted verification limits.
 

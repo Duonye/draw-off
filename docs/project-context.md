@@ -2,10 +2,9 @@
 
 ## Classification and location
 
-The user classifies projects as Personal, Collective, or Industry. Draw Off! is
-classified as **Collective**, as explicitly requested by the user. This is the
-user's organizational framework; it does not imply additional collaborators,
-permissions, or changes to the approved architecture and product rules.
+Use-case classification: **Collective** — multiplayer drawing, guessing and
+creativity voting. Classification describes the shared activity and audience;
+it does not establish authorship, team size, permissions or release readiness.
 
 Requested repository location:
 `C:\Users\Owner\Documents\Project Tracker\Collective\draw-off`
@@ -43,9 +42,9 @@ project's backlog or publishable repository material.
 - G: the user selected the VPS learning route and reported a DigitalOcean server
   running in Toronto: Ubuntu 24.04 LTS, 1 vCPU, 2 GB RAM, 50 GB SSD. Reviewed cost
   is US$14.40/month before tax including weekly backups. Provisioning and weekly
-  backup selection are user reports; no restore test has been recorded.
+  backup selection are reports from Daniel; no restore test has been recorded.
 
-User-reported deployment evidence through December 9: server SSH identity,
+Manually reported deployment evidence through December 9: server SSH identity,
 non-root administrator login/sudo, updates and reboot passed. Step 16 now passed:
 a fresh SSH login after firewall activation succeeded; the reported firewall is
 active with incoming denied, outgoing allowed and only TCP 22 allowed inbound
@@ -55,11 +54,11 @@ Steps 17–19: public-key authentication is enabled; password and keyboard-inter
 authentication are disabled. The user created an SSH drop-in to set PermitRootLogin
 no, validated with sshd -t, confirmed the effective setting and reloaded ssh
 without errors. A subsequent administrator session returned root from sudo whoami
-and permitrootlogin no from sshd -T. These are user-reported results, not agent
+and permitrootlogin no from sshd -T. These are manually reported results, not agent
 remote execution. Step 20 subsequently passed: a direct root SSH attempt was
 reported rejected with Permission denied (publickey).
 
-Steps 21–29: the user reported Ubuntu 24.04.5 LTS x86_64, roughly 1.6 GiB available
+Steps 21–29: Daniel reported Ubuntu 24.04.5 LTS x86_64, roughly 1.6 GiB available
 memory, 46 GB free disk and no swap at inspection. NodeSource Node 22 repository
 setup completed; Node 22.24.0/npm 10.9.9 are installed under /usr/bin. PostgreSQL's
 official Ubuntu repository provided 19.0-2.pgdg24.04+1; cluster 19/main is online
@@ -73,9 +72,9 @@ its own group and home /var/lib/draw-off owned draw-off:draw-off with mode 750.
 The user verified /var/lib/draw-off/archives as draw-off:draw-off 750,
 /etc/draw-off as root:draw-off 750 and /srv/draw-off as drawadmin:draw-off 2750.
 These identities are separate from the PostgreSQL draw_off role. No credentials
-are recorded here. All server findings are user reports, not agent remote checks.
+are recorded here. All server findings are reports from Daniel, not agent remote checks.
 
-Steps 32–53 (user-reported, December 9): a Duck DNS hostname resolves to the VPS.
+Steps 32–53 (manually reported, December 9): a Duck DNS hostname resolves to the VPS.
 Private /etc/draw-off/server.env is root:root 600; its service-context preflight
 and read-only database connection check passed without displaying values. A
 repository-specific read-only GitHub deploy key authenticated. The VPS cloned
@@ -94,13 +93,13 @@ Caddy 2.11.9 was installed from its official stable repository and reported acti
 The built frontend alone was copied to /var/www/draw-off, owned root:caddy and
 readable by Caddy. Validated routing proxies /socket.io, /api and /health without
 stripping paths, with remaining requests served from the static directory. TCP
-80/443 were allowed, Caddy was reloaded, and the user reported successful HTTPS
+80/443 were allowed, Caddy was reloaded, and Daniel reported successful HTTPS
 health JSON from the VPS using normal certificate verification. This is initial
 public-facing infrastructure, not a verified multiplayer release or external-
 client browser result. No backend/database firewall ports were deliberately opened;
 actual firewall review and off-server port checks remain acceptance work.
 
-Steps 54–62 (user-reported, December 9): the HTTPS frontend loaded on the PC
+Steps 54–62 (manually reported, December 9): the HTTPS frontend loaded on the PC
 without certificate warnings and with images/styling. PC/phone room creation and
 joining showed both players Connected and enabled host start. During phone
 network loss the local warning appeared, the host showed Reconnecting and disabled
@@ -126,7 +125,7 @@ private link also matched and survived refresh. The user explicitly confirmed
 direct clipboard copying, not the manual fallback. These are user-observed browser
 results, not new agent browser execution or a comprehensive release audit.
 
-Steps 63–68 (user-reported, December 9): a token-free history URL in a fresh
+Steps 63–68 (manually reported, December 9): a token-free history URL in a fresh
 private browser context showed the private-link prompt. From PC PowerShell, both
 metadata and round-one history endpoints rejected missing credentials with 404,
 no-store and the generic unavailable/invalid-link message. Both endpoints also
@@ -143,7 +142,7 @@ results and refresh successfully after the backend restart. This verifies comple
 history survival across that process restart, not active-game recovery, database
 restore, disk-loss recovery or a boot/dependency readiness guarantee.
 
-Steps 69–73 (user-reported, December 9): firewall active, default deny incoming,
+Steps 69–73 (manually reported, December 9): firewall active, default deny incoming,
 allow outgoing, and only TCP 22/80/443 inbound for IPv4/IPv6. PC PowerShell tests
 could not connect to backend 3001 or PostgreSQL 5432 at the public hostname. Both
 ports have explicit results after correcting an initial shell mismatch and a
@@ -168,7 +167,7 @@ were closed; no rooms/game events were created. The sandbox attempt failed;
 the retry with network access outside the sandbox succeeded. This is protocol
 connectivity, not a browser/phone transport matrix or live gameplay test.
 
-Steps 75–83 (user-reported, December 9): PostgreSQL 19 pg_dump matched the server;
+Steps 75–83 (manually reported, December 9): PostgreSQL 19 pg_dump matched the server;
 initial database size was 9375 kB and backup storage had about 44 GB available.
 A custom-format dump was created outside source with owner root:drawadmin/mode
 640, 958239 bytes, and a readable archive index. An isolated template0 database
@@ -208,7 +207,7 @@ partial recovery; no commit or tested independent source backup existed at that
 inspection. Limited searches found no other checkout or named source archive;
 that is not proof no backup exists elsewhere. Preserve unreachable objects.
 
-The user approved the recovery/documentation proposals. Local initial commit
+Daniel approved the recovery/documentation proposals. Local initial commit
 `9dadb46078cad0f6f1b4cce75caecd5a65fcb730` now contains 113 reviewed files. The
 staged path/content review excluded private runtime material; URL matches were a
 placeholder and a synthetic test fixture. This is a focused review, not proof
@@ -268,7 +267,7 @@ F Quality/security → G Deployment.
 The relocation is a maintenance task interrupting Phase D's creativity-voting
 prerequisite. Voting implementation and automated checks passed before the move;
 the requested three-player browser verification subsequently passed all five
-user-reported checks. Voting was then increased to 45 seconds. Current work returns
+manually reported checks. Voting was then increased to 45 seconds. Current work returns
 to Phase C host adjudication, which passed the reported browser scenarios. The
 user confirmed the 45-second voting countdown. The agent verified round scoring,
 refresh recovery and synchronized advancement to round two in a three-player

@@ -9,9 +9,9 @@ the reconstructed Word/PDF remain proposed and are not retroactively adopted.
 
 | Requirement / recorded approval source | Implementation | Recorded evidence | Limit / next check |
 | --- | --- | --- | --- |
-| 2–8 players, 90/45/45 seconds; prompt policy | Shared GAME_CONFIG, server rooms/prompts | Room tests; user-reported countdowns | No production timing/load result |
+| 2–8 players, 90/45/45 seconds; prompt policy | Shared GAME_CONFIG, server rooms/prompts | Room tests; manually reported countdowns | No production timing/load result |
 | Same-player reconnection within 60 seconds; network-reliability.md | rooms.ts; web App.tsx/session store | Room/transport tests; selected browser/phone reports | Process restart is not a reconnectable outage |
-| Votes lock before review; host-review-scope.md | finalizeGuessingIfDue/startVoting/finalizeVotingIfDue/openReview | rooms.test.ts review phase/privacy cases; user-reported voting/review scenarios | Reconstructed snapshots have the opposite order; do not follow it |
+| Votes lock before review; host-review-scope.md | finalizeGuessingIfDue/startVoting/finalizeVotingIfDue/openReview | rooms.test.ts review phase/privacy cases; manually reported voting/review scenarios | Reconstructed snapshots have the opposite order; do not follow it |
 | Locked host decisions and immutable scoring; round-scoring-scope.md | rooms.ts; scoring.ts | Scoring/room tests; November 30 real-time three-player round | Not exhaustive browser coverage of every round/roster |
 | Repeated ties and two-player guessing-only exception; sudden-death.md | settleGameOutcome/nextRound; scoring.ts | Room tests; November 30 accelerated two-/three-player endings | No production capacity or real-time duration claim |
 | Completed-history durability and private access; persistence.md | Prisma schema; archiveSpool/archiveWriter/gameArchive/history | December 4 local regression and real PostgreSQL integration results | Not active-room recovery, disk-loss recovery or tested disaster restoration |
@@ -36,7 +36,7 @@ the reconstructed Word/PDF remain proposed and are not retroactively adopted.
   diagnostics that omit values. Tests do not establish actual hosting settings.
 - Additional dated history/image, storage-fault and database-outage browser
   scenarios are recorded in persistence.md. Physical-phone and manual-copy results
-  are user reports, not agent-observed device tests. They do not cover all devices.
+  are reports from Daniel, not agent-observed device tests. They do not cover all devices.
 
 At the December 7 reconciliation, .github/workflows/checks.yml had no verified
 hosted execution. Later hosted run evidence is recorded below. No evidence for other projects' CI execution is imported from an inventory
@@ -103,7 +103,7 @@ explicit real-PostgreSQL integration command, browser gameplay, hosted app
 acceptance, load testing or disaster restoration. A passing source CI run does
 not deploy or prove the VPS installation. Subsequent pushes have separate runs.
 
-## User-reported host access checks — December 9, 2026
+## Manually reported host access checks — December 9, 2026
 
 Step 16: fresh non-root administrator SSH succeeded after firewall activation.
 Reported verbose host-firewall output: active, low logging, default deny incoming,
@@ -118,7 +118,7 @@ root from sudo whoami and permitrootlogin no from sshd -T. A direct root rejecti
 attempt remains the next check. No agent SSH connection or network audit occurred;
 these reports do not verify application installation or production security.
 
-## User-reported runtime/database preparation — December 9, 2026
+## Manually reported runtime/database preparation — December 9, 2026
 
 Step 20 direct root SSH returned Permission denied (publickey). Inspection showed
 Ubuntu 24.04.5 LTS x86_64, 1.9 GiB total/1.6 GiB available memory and no swap,
@@ -137,7 +137,7 @@ with 750, config directory root:draw-off 750, release directory drawadmin:draw-o
 No agent remote command, database operation or software installation was performed.
 The next manual step is domain selection before writing production origins.
 
-## User-reported initial HTTPS deployment — December 9, 2026
+## Manually reported initial HTTPS deployment — December 9, 2026
 
 Steps 32–53: selected Duck DNS hostname resolved to the expected VPS address.
 server.env stat returned root:root 600. A repository-specific deploy key was added
@@ -165,7 +165,7 @@ final firewall/off-server review. The next check is the home page from the user'
 PC; gameplay/history, alerts, load and restoration remain pending. All results
 here were supplied by the user; no agent remote operation or browser test ran.
 
-## User-reported hosted game/history checks — December 9, 2026
+## Manually reported hosted game/history checks — December 9, 2026
 
 Steps 54–56: PC frontend/images/styling loaded without certificate warning; host
 creation and guest phone joining showed two Connected members. Airplane-mode
@@ -192,13 +192,13 @@ preserved access. The guest opened a copied private link in another tab and
 refreshed successfully; the user clarified direct clipboard copying succeeded.
 No private URLs/tokens were copied into this record.
 
-All hosted observations here are user reports. No new agent browser/production
+All hosted observations here are reports from Daniel. No new agent browser/production
 query was performed. This does not establish unauthenticated API rejection,
 three-player voting, forced transport coverage, active-game restart recovery,
 backup restoration, load or a complete security audit. Next verify token-free
 browser history gating, then API authorization and safely scoped recovery checks.
 
-## User-reported history authorization and backend restart — December 9, 2026
+## Manually reported history authorization and backend restart — December 9, 2026
 
 Step 63: a token-free history address in a fresh private context showed the access
 prompt. Steps 64–65: both /api/history/:id and /api/history/:id/rounds/1 returned
@@ -222,7 +222,7 @@ Next: host firewall/external port exposure review, then remaining scoped accepta
 
 ## Hosted exposure, three-player voting and forced transports — December 9, 2026
 
-User-reported Steps 69–70: UFW active with default deny incoming/allow outgoing,
+Manually reported Steps 69–70: UFW active with default deny incoming/allow outgoing,
 only TCP 22/80/443 allowed inbound on IPv4/IPv6. PC Test-NetConnection returned
 False for public ports 3001 and 5432. An initial Linux-shell attempt did not test
 reachability; an initial duplicated 3001 report did not cover 5432. The subsequent
@@ -250,7 +250,7 @@ This demonstrates both proxy transport paths from that PC, not application actio
 under each transport, a phone/browser matrix, load or a comprehensive audit.
 Database backup/restore and monitoring remain separate pending acceptance work.
 
-## User-reported logical backup/restore and off-server copy — December 9, 2026
+## Manually reported logical backup/restore and off-server copy — December 9, 2026
 
 Steps 75–83: pg_dump 19.0 matched the installed server; size query returned 9375 kB
 and filesystem inspection about 44 GB free. A protected custom dump was 958239
@@ -272,7 +272,7 @@ The disposable restore DB was dropped and a follow-up query returned only live
 draw_off. Both backup files were retained. No private data, tokens, dump bytes,
 passphrase or private backup inventory is included in the repository.
 
-These are user reports, not agent remote execution. Scope: one-time snapshot,
+These are reports from Daniel, not agent remote execution. Scope: one-time snapshot,
 existing server/roles and a separate PC copy. No full VPS rebuild, global-role or
 configuration restore, pending-spool disaster recovery, scheduled backup/retention,
 measured recovery objectives or live-game recovery is established. Next capture
