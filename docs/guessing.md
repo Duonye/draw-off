@@ -41,7 +41,7 @@ frozen assigned drawing, followed by a locked guessing-complete state.
 
 Automated room-state tests cover privacy, authorization, locked retries,
 restoration, deadline boundaries, missing artwork and insufficient participants.
-On November 15, 2026, the user reported successful browser checks for countdown
+On November 15, 2026, Daniel reported successful browser checks for countdown
 opening, accepted-answer locking and refresh restoration, privacy from the other
 player, and expiry blocking unsubmitted answers. Those checks used the former
 60-second drawing and 30-second guessing defaults.
@@ -65,7 +65,7 @@ The voting-before-review sequence is approved; see the evaluation document.
 The trusted-host review policy is also approved, including self-review and review
 continuity after host transfer. The partial-credit review rubric is approved.
 Partial guesses now have approved +1 rewards for both guesser and artist.
-The Phase D voting prerequisite passed all five user-reported browser scenarios.
+The Phase D voting prerequisite passed all five manually reported browser scenarios.
 The user confirmed the updated 45-second voting window. Phase C host adjudication
 passed the reported browser scenarios; see [Host review](host-review-scope.md).
 Phase D scoring and round results are implemented and await browser verification.

@@ -1,6 +1,6 @@
 # Deployment preparation
 
-Status — December 9, 2026: user-reported initial deployment now has a running
+Status — December 9, 2026: manually reported initial deployment now has a running
 Node backend, migrated PostgreSQL schema, staged frontend and Caddy HTTPS proxy.
 The selected VPS remains Toronto Ubuntu 24.04 LTS, 1 vCPU / 2 GB / 50 GB SSD at
 US$14.40/month before tax including weekly backups. This does not establish
@@ -8,7 +8,7 @@ capacity or a tested backup. See [current status](project-context.md).
 
 **Current checkpoint:** follow [project context](project-context.md), the single
 current task record, and [verification](verification.md) for dated evidence.
-User-reported checks include selected PC/phone gameplay/history, missing/invalid
+Manually reported checks include selected PC/phone gameplay/history, missing/invalid
 API credentials, history survival after a backend restart, firewall policy,
 external private-port rejection and a three-player voting/scoring scenario.
 The agent separately verified forced WebSocket/polling HTTPS connectivity using
@@ -19,7 +19,7 @@ operational checks.
 Node 22.24.0/npm 10.9.9, PostgreSQL 19.0 and Caddy 2.11.9 are installed. The clean
 VPS source checkout was 75e2161; later local commits update documentation only.
 
-Verified by user reports: root SSH rejection, administrator access, localhost-only
+Reported by Daniel: root SSH rejection, administrator access, localhost-only
 PostgreSQL, dedicated draw_off TCP login, production build and preflight, applied
 migrations and table ownership. The systemd draw-off service is enabled/active.
 Private server.env is root-owned 600; service EnvironmentFile injection avoids
@@ -33,7 +33,7 @@ Caddy proxies /socket.io and descendants, /api and descendants, and /health to
 127.0.0.1:3001 without prefix stripping. Other requests use file_server on the
 frontend directory; hash-based application navigation needs no path rewrite.
 Caddy configuration validated and the user formatted/reloaded it after allowing
-TCP 80/443. Do not open backend 3001 or PostgreSQL 5432. Selected two-player gameplay/history checks now have user-reported evidence.
+TCP 80/443. Do not open backend 3001 or PostgreSQL 5432. Selected two-player gameplay/history checks now have manually reported evidence.
 Firewall/off-server port acceptance, explicitly forced Socket.IO transports,
 three-player voting, monitoring and restoration still require verification. This records user output,
 not a remote audit, and contains no private credentials, keys or live server IP.
@@ -190,7 +190,7 @@ needed; do not call an untested database snapshot a verified service backup.
 
 ## Logical database backup and restore drill — December 9, 2026
 
-The user reported a protected custom-format archive of the dedicated draw_off
+Daniel reported a protected custom-format archive of the dedicated draw_off
 PostgreSQL 19 database. The backup directory is /var/backups/draw-off, root-owned
 with drawadmin group read/traverse only; dump files are root:drawadmin 640.
 Creation uses a new .partial file, checks command success and archive index,

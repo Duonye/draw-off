@@ -37,7 +37,8 @@ documentation rather than copying conversation histories into this file.
 
 - Use the user's three project classes: Personal, Collective, and Industry.
   Record each project's user-approved class and location in project documentation.
-  Treat the class as context for its audience and value; do not infer ownership,
+  Classify by use case and intended audience; record coursework origin and
+  individual/team implementation separately. Do not infer ownership,
   collaborators, access permissions, scale, or deployment requirements from it.
 - For substantial project work, propose or reconcile a project plan covering
   paradigms, business and technical constraints, consequential decisions,
@@ -191,7 +192,7 @@ documentation rather than copying conversation histories into this file.
 - Match checks to the behavior changed, including ownership, privacy, lifecycle,
   boundary conditions, restoration, and failure handling where applicable.
 - Distinguish compilation and static checks, simulated tests, live service
-  checks, browser interaction, and user-reported results. Do not claim browser
+  checks, browser interaction, and manually reported results. Do not claim browser
   or device behavior from builds alone.
 - Report what was checked, what passed or failed, and what remains unverified.
 - Do not treat an empty test run as evidence of behavioral correctness.

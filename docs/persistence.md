@@ -133,7 +133,7 @@ failure/retry and a complete browser-game-to-database flow remain unverified.
 
 ## Private participant history
 
-The user approved individual private access links for players in each game.
+Daniel approved individual private access links for players in each game.
 At game start, every participant receives a separate random 256-bit token through
 their authenticated private round state. Tokens stay stable across rounds and
 reconnections. Only SHA-256 hashes are saved in the new `GameAccess` table with
@@ -236,7 +236,7 @@ was rerun for this documentation-only verification pass.
 
 The user confirmed the physical-phone checks passed after pausing the PC's VPN;
 the PC and phone could play together. Automatic clipboard copying failed on the
-plain HTTP LAN address. These are user-reported device results, distinct from
+plain HTTP LAN address. These are manually reported device results, distinct from
 the agent's browser viewport checks.
 
 `GameHistoryActions.tsx` now offers a read-only, selectable private-link field
