@@ -61,7 +61,7 @@ copies for internal checks; it has no socket event or HTTP endpoint.
 
 ## Approved round order
 
-The user approved this sequence on November 15, 2026: drawing → locked guesses →
+Daniel approved this sequence on November 15, 2026: drawing → locked guesses →
 creativity voting with other players' prompts hidden → locked votes → host review
 of ambiguous guesses → reveal and scoring. In two-player games, skip creativity
 voting and proceed directly to review. This approval establishes sequence only;
@@ -72,7 +72,7 @@ implemented. The user subsequently approved the
 
 ## Approved guess and artist rewards
 
-The user approved symmetric rewards for partial guesses:
+Daniel approved symmetric rewards for partial guesses:
 
 | Outcome | Guesser | Artist |
 | --- | ---: | ---: |
@@ -85,7 +85,7 @@ it does not implement score calculation or authorize unrelated scoring changes.
 
 ## Approved host-review authority
 
-The user approved a trusted-host model on November 15, 2026:
+Daniel approved a trusted-host model on November 15, 2026:
 
 - The current host reviews all ambiguous guesses, including their own and guesses
   about their drawing. Automatic correct matches remain unchanged.
@@ -101,7 +101,7 @@ review implementation is documented separately in the approved host-review scope
 
 ## Approved partial-credit rubric
 
-The user approved these categories on November 15, 2026, for host review of
+Daniel approved these categories on November 15, 2026, for host review of
 answers marked needs-review:
 
 - Correct: captures the complete essential meaning; equivalent wording and
@@ -137,7 +137,7 @@ deadline finalization, departed artists, restoration, stable evaluation snapshot
 and exclusion from client responses. No new browser behavior was introduced.
 The round order, trusted-host authority, review rubric and partial-guess rewards
 are approved. The separately approved voting prerequisite is implemented and
-passed the five user-reported browser scenarios. Voting now uses an approved
+passed the five manually reported browser scenarios. Voting now uses an approved
 45-second window, confirmed by the user. The separately approved host-review flow
 passed all reported browser scenarios. Guests receive no review queue or other
 prompts/answers during guessing, voting or review. The subsequently approved

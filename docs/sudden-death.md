@@ -6,7 +6,7 @@ historical scope and dated verification. Earlier "current", "next", "pending" or
 [product rules](product-rules.md), [current status](project-context.md) and
 [verification](verification.md) for reconciled behavior and evidence limits.
 
-The user approved repeated normal-style sudden-death rounds after a tied fifth
+Daniel approved repeated normal-style sudden-death rounds after a tied fifth
 round. All remaining players participate; only the original round-five leaders
 can win. A unique cumulative leader among those contenders wins after an extra
 round. If contenders remain tied, continue. Departure or session expiry forfeits
