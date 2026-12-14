@@ -1,10 +1,11 @@
 # Deployment preparation
 
-Status — December 9, 2026: user-reported initial deployment now has a running
+Status — December 14, 2026: user-reported initial deployment now has a running
 Node backend, migrated PostgreSQL schema, staged frontend and Caddy HTTPS proxy.
 The selected VPS remains Toronto Ubuntu 24.04 LTS, 1 vCPU / 2 GB / 50 GB SSD at
 US$14.40/month before tax including weekly backups. This does not establish
-capacity or a tested backup. See [current status](project-context.md).
+capacity or a tested provider-snapshot restore. The logical database restore
+drill has separate bounded evidence below. See [current status](project-context.md).
 
 **Current checkpoint:** follow [project context](project-context.md), the single
 current task record, and [verification](verification.md) for dated evidence.
@@ -14,8 +15,8 @@ external private-port rejection and a three-player voting/scoring scenario.
 The agent separately verified forced WebSocket/polling HTTPS connectivity using
 temporary clients without room/game events. This is not full release certification.
 Do not restart with active games; live state remains volatile. The one-time logical database backup/restore drill is recorded below; whole-VPS
-restoration, recurring backup policy, monitoring and capacity remain distinct
-operational checks.
+restoration, external availability monitoring and capacity remain distinct
+operational checks. Scheduled backup/retention now has the bounded evidence below.
 Node 22.24.0/npm 10.9.9, PostgreSQL 19.0 and Caddy 2.11.9 are installed. The clean
 VPS source checkout was 75e2161; later local commits update documentation only.
 
@@ -34,11 +35,51 @@ Caddy proxies /socket.io and descendants, /api and descendants, and /health to
 frontend directory; hash-based application navigation needs no path rewrite.
 Caddy configuration validated and the user formatted/reloaded it after allowing
 TCP 80/443. Do not open backend 3001 or PostgreSQL 5432. Selected two-player gameplay/history checks now have user-reported evidence.
-Firewall/off-server port acceptance, explicitly forced Socket.IO transports,
-three-player voting, monitoring and restoration still require verification. This records user output,
+Firewall/off-server port rejection, selected three-player voting and one logical
+database restore now have user-reported evidence. Forced HTTPS transports have
+agent protocol evidence. Metrics graphs and a disk-rule email test passed by
+user report; this is not external outage detection. This records user output,
 not a remote audit, and contains no private credentials, keys or live server IP.
 
 ## Runtime requirements
+
+### Backup automation maintenance
+
+The user verified automatic server backup/retention and PC sign-in/four-hour
+retrieval on December 14. This is observed execution, not a future reliability
+guarantee. Source helpers live under `scripts/`:
+
+- `Receive-DrawOffBackups.ps1`: encrypted SFTP retrieval and checksum verification.
+- `Preview-DrawOffBackupRetention.ps1`: checksum-verified retention plan.
+- `Invoke-DrawOffBackupRetention.ps1`: preview by default; `-Apply` prunes pairs.
+- `Invoke-DrawOffBackupJob.ps1`: retrieval, freshness, then retention with persistent
+  status and best-effort Windows notification. `-TestFailure` and
+  `-TestStaleBackup` use separate test status files and do not retrieve/prune.
+- `draw-off-backup-retention.py`: Linux root CLI, preview by default, `--apply`
+  for deletion; installed as `/usr/local/sbin/draw-off-backup-retention`.
+
+The server service appends retention through ExecStartPost after successful
+backup creation. Its helper and the creation script share
+`/run/lock/draw-off-backup.lock`. The PC scripts coordinate on `.retrieval.lock`.
+Both keep the latest verified pair for each of the seven newest available UTC
+days; initial/unpaired archives remain untouched. This is not seven consecutive
+days if creation is interrupted. Checksum validation does not replace decryption
+and restoration drills or authenticate against a compromised backup server.
+
+PC scripts are installed outside source under the current user's
+`%LOCALAPPDATA%\DrawOff\Automation`; encrypted copies are in sibling
+`PrivateBackups`. The limited, interactive scheduled task requires that user
+to be signed in. Inspect task history and `retrieval-status.json` without manually
+starting the task when establishing automatic execution. The last stored success
+describes its execution time, not present freshness. A backup age over 26 hours
+or a future timestamp fails freshness and skips pruning. No task execution means
+no notification; this mechanism cannot detect its own complete absence.
+
+Run the PowerShell `*.test.ps1` scripts explicitly in Windows PowerShell 5.1 and
+the Python tests with `py -3 -B scripts/test_server_backup_retention.py` on Windows
+or the appropriate Python 3 interpreter elsewhere. Fixtures do not require real
+keys, database contents or network access. The integration fixture creates a
+temporary script; obey local execution policy rather than bypassing it.
 
 - Serve the built frontend from `apps/web/dist` over HTTPS.
 - Run one continuously available Node backend with WebSocket and HTTP support.

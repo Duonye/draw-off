@@ -18,10 +18,12 @@ dependencies and project documentation. npm workspace junctions need to resolve
 within the relocated repository. Open editors, terminals and development
 processes must use the new root after the move.
 
-## Current roadmap checkpoint — December 9, 2026
+## Current roadmap checkpoint — December 10, 2026
 
 [Product rules](product-rules.md) is the authoritative editable specification;
 [verification](verification.md) separates approvals, code and dated evidence.
+[Project specification](project-specification.md) connects intent, architecture,
+access, storage, roadmap and acceptance without replacing gameplay authority.
 External Word/PDF documents are reconstructed snapshots, not later approvals.
 The Coherence business plan and private standing audit are background, not this
 project's backlog or publishable repository material.
@@ -43,7 +45,8 @@ project's backlog or publishable repository material.
 - G: the user selected the VPS learning route and reported a DigitalOcean server
   running in Toronto: Ubuntu 24.04 LTS, 1 vCPU, 2 GB RAM, 50 GB SSD. Reviewed cost
   is US$14.40/month before tax including weekly backups. Provisioning and weekly
-  backup selection are user reports; no restore test has been recorded.
+  backup selection are user reports; the one-time logical database restore has
+  bounded evidence below, while provider-snapshot restoration is untested.
 
 User-reported deployment evidence through December 9: server SSH identity,
 non-root administrator login/sudo, updates and reboot passed. Step 16 now passed:
@@ -190,8 +193,143 @@ separate: no restore ran directly on the PC. The disposable test database was
 removed; the subsequent query showed only live draw_off. Both backup files were
 retained, and no backup/passphrase/private data was added to source.
 
-Current manual checkpoint: Step 84 — inspect current service states, automatic
-restart counters, memory and disk before deciding alert and backup-upkeep policy.
+Steps 84–90 (user-reported, December 9): backend, Caddy and PostgreSQL were
+active/running with NRestarts=0 at inspection; available memory was about 1.4 GiB,
+disk usage 8%, and swap absent. The initially missing DigitalOcean metrics agent
+was installed and reported enabled/active; dashboard graphs then showed recent
+data. A disk-utilization alert targets only draw-off-01, above 80% for five minutes,
+with four-hour re-notification and a verified email channel. A separate temporary
+above-1%/one-minute rule delivered email. The user confirmed that temporary rule
+was disabled and the real disk alert remained enabled. This tests that notification
+path, not web availability, every threshold or ongoing monitoring reliability.
+
+Steps 91–119: the user approved daily backups, seven daily recovery points and
+the existing PC as the off-server destination. The off-server target depends on
+the PC being awake/connected and successful retrieval; scheduling and missed-run
+handling are not implemented. A dedicated passphrase-protected GnuPG encryption
+key was created on the PC, its public fingerprint checked across transfer and
+imported into /etc/draw-off/backup-gnupg on the VPS. Harmless text encrypted there
+was retrieved and decrypted successfully on the PC. Private-key recovery still
+needs a separate protected copy; no private key is stored in source or on the VPS.
+
+A separate unattended SSH key authenticates drawbackup, confined to
+/var/lib/draw-off-backup-export using internal-sftp -R -d /backups, public-key-only
+authentication, no terminal/forwarding, and no directory write access. The
+root-owned authorization file requires group drawbackup read access (640): the
+initial root-only 600 caused a logged permission-denied failure and was corrected.
+After validation/reload, fresh drawadmin login/sudo passed. Backup SFTP connected
+without prompting, started at /backups, denied mkdir, exposed only backups at /
+and could not access /etc. These are user-reported checks, not an exhaustive
+account isolation audit. No daily database job or PC retrieval schedule exists yet.
+
+Steps 120–123 (user-reported): VPS backup tools were available and its timezone
+was UTC. A fresh custom-format database dump passed archive-index inspection,
+was public-key encrypted and published for read-only retrieval. The PC downloaded
+it with the dedicated account and matched its encrypted SHA-256. GnuPG decryption
+to Windows NUL failed during its temporary-file rename; the initial independently
+pasted success string was not evidence. Explicit stdout discarded by PowerShell
+then returned success, with no NUL.part listing in the checked current directory.
+This verifies transfer/decryption, not another database restore or all possible
+temporary-file locations. Daily schedules and seven-copy retention remain pending.
+
+Steps 124–157 (user reports): USB key export imported into an isolated keyring,
+requested the passphrase and decrypted a saved backup. The temporary keyring was
+removed; the USB was safely ejected/stored with the passphrase separately.
+The VPS backup script passed manual and systemd-context execution; encrypted
+backup/checksum retrieval and decryption passed. Its 03:00 UTC daily timer with
+random delay is enabled/active but its first scheduled run has not been observed.
+PowerShell 5.1 retrieval passed live and repeat checks (two pairs, then zero new
+downloads). A least-privileged InteractiveToken task uses a sign-in trigger with
+PT4H repetition. Manual scheduled-context and actual sign-out/sign-in executions
+returned 0; four-hour automatic execution remains unobserved. Task Scheduler
+history was enabled after correcting a non-elevated access-denied attempt;
+recorded events showed successful action exit 0 and task completion.
+
+The user approved local Windows notifications and persistent failure status.
+Step 158 installation/checksum was confirmed. Step 159's controlled test recorded
+failure/exit 1 correctly but notification was unavailable. User diagnostics showed
+a non-null ToastNotifier with Show/Setting metadata, while Setting returned null
+even after explicit enum loading. The source now handles unknown settings without
+dereferencing null, still rejects known-disabled settings and attempts Show.
+Fourteen simulated checks passed under Windows PowerShell 5.1.
+The corrected wrapper was installed. User reported a requested notification and
+confirmed visible test delivery; normal wrapper retrieval then returned 0 with
+fresh success status. The task action was backed up and changed to the wrapper;
+manual scheduled execution returned 0 and fresh success status at 00:49:33 UTC
+December 11 (December 10 local). This is not automatic-trigger evidence for the
+updated action or proof of failure delivery through the scheduler. The property's
+underlying null/projection cause has not been established.
+
+Step 164 live preview passed by user report: latest December 10 pair KeepDaily,
+earlier complete pair Candidate, unpaired archive PreserveUnmanaged and initial
+restore archive Protected. Nothing was deleted.
+Steps 165–166: updated daily-selection retriever installed with its previous
+version preserved; live result was one daily point, zero downloads and exit 0.
+Steps 167–170: user installed the enforcement scripts, confirmed preview, applied
+local retention (one older pair removed, exit 0), verified one daily point/zero
+candidates with initial/unpaired archives preserved, then verified retrieval did
+not restore the removed archive or checksum.
+Steps 171–174: integrated wrapper installed and manually invoked through Task
+Scheduler; result 0, complete status and two daily points retained, zero pairs
+removed. The server timer LAST row confirmed December 11 03:04:11 UTC and matching
+successful logs published the overnight backup. Export inventory contains three
+complete pairs (one redundant December 10 run) plus the preserved unpaired copy.
+Steps 175–185: user verified/installed the Linux helper, applied retention and
+verified the fresh preview. The appended systemd ExecStartPost hook completed in
+a manual service run, publishing the December 11 13:39:17 UTC backup before pruning.
+The PC then retrieved it and pruned its superseded pair: complete success, two
+daily points, one removed pair. Its checksum-verified newest backup age was 0.07h.
+User approved a warning when that age exceeds 26 hours.
+Steps 186–189: user installed the freshness-aware wrapper after correcting the
+terminal working directory. Normal execution succeeded. The synthetic 27-hour
+test returned exit 1, freshness/stale-backup failure and IsTest true in its separate
+status file; the user confirmed the Windows TEST notification appeared.
+The manually started scheduled task then completed December 11 at 19:35:22 UTC,
+LastTaskResult 0, complete/non-test/fresh status, backup age 5.93 hours,
+two daily points and zero removed pairs.
+Steps 190–196 (December 14): initial PC inspection still showed the December 11
+manual run; that gap's cause remains unresolved. Controlled sign-out/sign-in
+triggered a successful run at 09:33:53 Toronto time; real status completed at
+14:34:27 UTC, five daily points and newest verified backup age 11.55 hours.
+An automatic repeat at 13:33:54 Toronto returned 0, verifying the four-hour
+trigger in that awake, signed-in session. Server journal evidence shows the
+automatic December 14 03:01:27–28 UTC run published its encrypted backup and
+executed retention: five daily points, zero removed pairs, unmanaged archive
+preserved, service result success/exit 0.
+Current checkpoint: Step 196 passed — automatic server backup/retention and PC
+sign-in/four-hour execution observed. Long-term reliability is not established.
+It checks verified daily points after retrieval and before pruning; stale or
+future-dated timestamps fail the job and skip pruning. A controlled stale test
+uses synthetic time and a separate status file. Twenty-five wrapper checks and
+five integration checks passed in Windows PowerShell 5.1. Installation and the
+controlled visible warning are user-verified. Automatic server-hook execution
+and the PC four-hour repeat are now user-verified as recorded above.
+The source runs local retention only after successful retrieval and reports
+retention failure distinctly. Eighteen simulated wrapper checks, seven retention
+checks and five wrapper/real-retention fixture checks passed in PowerShell 5.1.
+The integrated test's generated script was blocked in sandbox temp; the same test
+passed outside the sandbox without policy changes. Local scheduled retention now
+has the manual scheduled-context result above, not automatic repeat evidence.
+Twelve earlier simulated retrieval checks and
+fourteen wrapper checks passed in Windows PowerShell 5.1. Nine earlier simulated
+preview checks passed. The policy keeps the latest
+verified pair for each of the seven newest available UTC days, protects the
+initial restore backup and leaves unpaired/unmanaged files untouched. Local
+enforcement has been applied and integrated. Coordinate server/local retention before
+pruning so local deletion does not cause repeated re-downloads. The prepared
+retriever selects seven daily points from remote manifests before downloading
+archives; this selection update now has the live verification above.
+Seven-copy retention, freshness detection and observed recurring execution remain
+separate pending work. No backup deletion was implemented.
+
+Earlier documentation interlude: the user requested an intervening update to
+the Drive specification framework and review of its sibling references. That Word
+file was updated in place and read back after a ten-page layout check.
+The December 10 documentation task additionally created a reconciled repository
+specification and dated Drive snapshot, corrected relevant reference files and
+organized the former empty Failure Log as an index within a Failure Logs folder
+with retrospective Draw Off entries. It did not change application code or deploy
+anything. Repository documentation changes are local and uncommitted at this point.
 This was a one-time drill, not scheduled backups/retention, measured recovery
 point/time, independent fresh-machine recovery, or a full security audit. Private
 configuration and pending spool need a separate recovery policy; completed-history

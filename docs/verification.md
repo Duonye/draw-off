@@ -277,3 +277,257 @@ existing server/roles and a separate PC copy. No full VPS rebuild, global-role o
 configuration restore, pending-spool disaster recovery, scheduled backup/retention,
 measured recovery objectives or live-game recovery is established. Next capture
 service/resource baseline and decide operational upkeep with explicit targets.
+
+## User-reported monitoring and email delivery — December 9, 2026
+
+Steps 84–90: backend, Caddy and PostgreSQL were active/running, each with
+NRestarts=0 at inspection. Available memory was about 1.4 GiB, disk usage 8%,
+and swap absent. These are snapshots, not measured capacity or crash history.
+The missing DigitalOcean metrics agent was installed and reported enabled/active;
+the user then observed recent dashboard graphs.
+
+The enabled disk-utilization rule targets draw-off-01 only, above 80% for five
+minutes, with four-hour re-notification through a verified email channel. A
+separate temporary above-1%/one-minute rule with no re-notification delivered
+email. The user confirmed the test rule was disabled and the real rule remained
+enabled. No disk filling or service interruption was requested for this test.
+This verifies the reported metrics-to-email path for that test; it does not
+establish external HTTP availability monitoring, every rule's firing behavior,
+ongoing delivery reliability, recurring backups or production capacity.
+
+## User-reported backup encryption and restricted retrieval — Steps 91–119
+
+Approved policy: daily backups, seven daily recovery points, existing PC as the
+off-server destination. These are requirements, not installed automation or a
+verified 24-hour off-server recovery guarantee. PC availability affects retrieval.
+
+User reports GnuPG 2.5.24/libgcrypt 1.12.4 on Windows. A dedicated encrypted
+private key remains on the PC; its public fingerprint matched after VPS transfer
+and isolated root-owned import. VPS public-key encryption of harmless test text
+was retrieved and decrypted on the PC. This is not a new database restore test
+or verification that the private key itself has an independent recovery copy.
+
+A separate retrieval SSH key was created without a passphrase. The drawbackup
+system account has only its own group, with a root-owned chroot export directory
+and a root:drawbackup 750 backups subdirectory. Effective sshd settings show
+public-key-only authentication, internal-sftp -R -d /backups, no forwarding,
+terminal, tunnel, X11 or user rc. Configuration syntax passed before reload;
+fresh administrator login and sudo subsequently succeeded.
+
+The first unattended connection failed: sshd logged inability to read the
+root:root 600 public authorization file. Changing it to root:drawbackup 640
+allowed unattended SFTP with the dedicated key. The user observed /backups as
+working directory; mkdir was denied, / listed only backups, and /etc was absent.
+This confirms those tested read-only/chroot boundaries, not every SSH restriction
+or future job behavior. Daily database creation, automated retrieval, retention,
+missed-run handling and backup-failure notification remain unimplemented.
+
+## User-reported fresh encrypted database retrieval — Steps 120–123
+
+VPS prerequisites included pg_dump, pg_restore, gpg, flock and python3; timezone
+was UTC. A fresh database custom dump passed pg_restore archive-index inspection,
+then public-key encryption and publication in the restricted export directory.
+The PC retrieved it using the dedicated unattended key; the encrypted SHA-256
+matched the supplied server value. No private contents are recorded here.
+
+The proposed GnuPG --output NUL command failed to rename NUL.part to Windows NUL.
+A separately pasted success string after an exception did not verify anything.
+The corrected command used explicit stdout discarded by PowerShell and tested
+the captured native exit code; the user reported successful decryption. No
+NUL.part listing appeared for the checked working directory. This is encrypted
+transfer/integrity/decryption evidence, not a new database restore or proof that
+every possible temporary-file location is clean. Independent private-key recovery
+awaits the user's ordered USB drives; scheduled jobs/retention remain unverified.
+
+## Specification and reference reconciliation — December 10, 2026
+
+Documentation-only work inspected product constants/contracts, HTTP composition,
+scoring, schema, workspace scripts and recorded deployment evidence. Added
+project-specification.md as the project-level intent/architecture/acceptance
+overview while retaining product-rules.md as gameplay authority. Updated stale
+summary statements and approved backup-policy references. Relative specification
+links resolved and git diff --check passed. No new application build, test suite,
+browser gameplay, database query or infrastructure operation occurred in this pass.
+
+The user-authorized Drive task created a dated specification snapshot, organized
+Failure Logs as a folder with the preserved original document as index/template,
+and added ten retrospective records with explicit evidence limits. Relevant
+repository-maintenance, Git, licensing, resource and business-plan references were
+corrected and read back; coursework material and application behavior were kept
+outside that edit scope. Native document headings/lists and folder parents were
+checked through connector readback, not a new rendered-layout certification.
+
+## User-reported recovery and retrieval automation — Steps 124–157
+
+USB secret-key export was imported into an isolated keyring with matching
+fingerprint. Decryption of an encrypted backup requested its passphrase and
+succeeded. The temporary keyring was removed; USB safely ejected/stored and
+passphrase kept separately. This tests that key/backup, not a fresh-machine restore.
+
+The user installed the reviewed VPS backup script and tested it directly and as
+a systemd oneshot. Result success/exit 0 and published archive/checksum messages
+were supplied. Transfer/checksum and PC decryption passed. The daily timer was
+reported enabled/active, with first next-run December 11 at 03:04:04 UTC and no
+last-run entry. First automatic execution remains pending observation.
+
+The PC retrieval script passed live retrieval (two verified pairs, one new),
+repeat retrieval (two verified, zero new), scheduled-context exit 0 and actual
+sign-out/sign-in execution at 16:53:21 local. Effective task settings showed
+enabled logon trigger, PT4H, InteractiveToken and Limited privilege; four-hour
+execution remains unobserved. Operational history was initially disabled; an
+access-denied attempt was corrected using an elevated window. Subsequent user
+events showed launch/action start, action return 0 and task completion. A queue
+warning followed by successful completion is not recorded as a retrieval failure.
+
+## Failure-status wrapper preparation — December 10, 2026
+
+Added Invoke-DrawOffBackupJob.ps1 and its simulated test script. Eleven checks
+passed in the actual Windows PowerShell 5.1 executable: success without alert,
+failure retaining last success/time, notification request state, redacted errors,
+notification failure preserving retrieval failure, recovery after retry, isolated
+controlled-test state without retrieval, overlap rejection, corrupt prior-state
+flagging, no leftover status staging files and refusing an unusable status target.
+The first test exposed null-string handling in File.Replace; the corrected call
+uses PowerShell's explicit NullString value. This was corrected before installation.
+
+No real notification, network transfer or scheduled-task modification occurred
+in those simulations. The wrapper is prepared locally, not yet installed/tested
+through the user's task. Notification API acceptance is not proof of display;
+Windows notification policy or Do Not Disturb can affect visibility. Persistent
+status detects attempts that run, not missed schedules or stale server backups.
+
+Step 159 follow-up: the installed wrapper's controlled failure produced exit 1,
+failure/test status and notification unavailable. User read-only diagnostics found
+the expected app identity and non-null ToastNotifier; Setting was null despite
+exposed metadata and explicit enum loading. An initial supplied diagnostic split
+a WinRT type literal across lines and failed parsing; the corrected diagnostic
+supplied the above observations. An agent-side isolated runtime probe encountered
+a different package-identity error and did not reproduce the user's context.
+
+The targeted correction treats null Setting as unknown, attempts Show and still
+rejects a known-disabled setting. Fourteen simulated Windows PowerShell 5.1 checks
+passed, including null/enabled/disabled cases, alongside existing status/recovery
+cases. This does not establish why the property is null or prove visible delivery.
+Installing the corrected wrapper and repeating the controlled test are pending.
+
+## User-reported wrapper integration and retention preparation — Steps 159–164
+
+After installing the null-setting correction, the user reported controlled-test
+exit 1 with notification requested and explicitly confirmed visible delivery.
+Normal wrapper execution returned 0 with success status and no notification.
+The task action was changed to the wrapper after saving its prior definition;
+manual scheduled execution returned 0 with fresh success status. These do not
+establish automatic repetition of the updated action or scheduled failure display.
+
+Inventory showed two complete archive/checksum pairs from December 10 UTC, an
+unpaired earlier archive, the protected initial restore archive and the lock file.
+Prepared Preview-DrawOffBackupRetention.ps1, which contains no backup deletion.
+Nine simulated checks passed in Windows PowerShell 5.1: newest pair per UTC day,
+protected initial archive, unpaired preservation, seven dates rather than runs,
+unchanged backup inventory/content, checksum mismatch, orphan manifest, invalid
+date and overlap-lock rejection. Live preview and actual retention are pending.
+Server/PC recurring-run evidence and source-retention coordination remain open.
+
+Step 164 live preview matched the reported inventory: one daily point (the later
+complete pair), one candidate pair, one unpaired preserved archive and protected
+initial restore archive. No deletion occurred. Step 165 preparation updates the
+retriever to select the latest manifest per UTC day for seven available days
+before archive downloads, preventing later local pruning from causing redundant
+re-downloads. Twelve simulated retrieval checks passed in Windows PowerShell 5.1,
+including same-day selection, seven dates, no outside-window re-download, no
+pruning/overwrite, pair repair, binary integrity, invalid date/path input, failure
+cleanup and overlap. Fourteen wrapper regression checks also passed. No updated
+live retrieval, server retention or actual deletion is established by these runs.
+
+Steps 165–166 user reports: updated daily-selection retrieval installed with a
+previous-version backup; live execution verified one daily point, downloaded zero
+and exited 0. Step 167 preparation adds opt-in Invoke-DrawOffBackupRetention.ps1;
+its default is preview. Plan verification and deletion share the retrieval lock.
+Checksum-file deletion precedes archive deletion so interruption preserves an
+unmanaged archive rather than leaving an orphan manifest. This is not a filesystem
+transaction or protection against uncooperative local file changes.
+
+Seven simulated enforcement checks passed under Windows PowerShell 5.1: default
+no-deletion, seven-day pair pruning, post-apply plan, initial/unpaired protection,
+repeat no-op, invalid checksum preventing deletion and overlap rejection. Nine
+preview regression checks also passed after extracting a lock-held plan helper.
+All deletion tests used disposable byte fixtures, not actual backups. Installing,
+live preview and explicitly applying local retention remain pending; no server
+retention or scheduled local pruning was changed in this preparation.
+
+## Local retention and job integration — December 11, 2026
+
+Steps 167–170 user reports: installed enforcement preview matched the prior plan.
+Explicit Apply exited 0 and removed one older archive/checksum pair. Subsequent
+preview showed one daily point and zero candidates; inventory retained the newer
+pair, unpaired earlier archive and initial restore archive. Retrieval then verified
+one daily point with zero downloads, and both removed-path existence checks were
+False. This verifies that reported local cleanup, not server retention.
+
+Step 171 preparation integrates local enforcement after successful retrieval in
+the wrapper. Status identifies retrieval/retention/complete, preserves overall
+last-success on failure, records last verified retrieval and successful retention
+counts. Eighteen simulated wrapper checks, seven enforcement checks and five
+integration fixture checks passed under Windows PowerShell 5.1. Integration used
+real status/retention code and disposable byte fixtures with a fake retriever;
+no network or actual notification. The generated fixture script was blocked by
+execution policy in sandbox temp; the same test passed outside the sandbox without
+changing policy. Installation and actual scheduled integrated execution remain
+pending, alongside server pruning/freshness and recurring-trigger observations.
+
+## Integrated local job and server retention preparation — December 11, 2026
+
+Step 172 user reports: scheduled manual invocation returned 0 with fresh complete
+status, LastVerifiedRetrievalUtc, two retained daily points and zero removals.
+Steps 173–174: timer LAST showed December 11 03:04:11 UTC, and matching logs showed
+successful archive/checksum publication and service completion. This supplies the
+previously missing automatic server-run evidence, not PC four-hour-repeat evidence.
+
+Prepared draw-off-backup-retention.py with fixed server export path, shared Linux
+flock, checksum verification, seven newest available UTC days, protected/unmanaged
+preservation, preview default and explicit --apply. Ten Python fixture tests passed
+on Windows for selection, no-write preview, pruning/repeat behavior, protected
+files, corrupt/empty archives, invalid dates, orphan manifests and invalid record
+paths. No Linux CLI/lock or actual server pruning was exercised in those tests.
+Transfer, source-hash verification, server preview and application were pending at
+that preparation checkpoint; subsequent user-reported evidence follows.
+
+### December 11, 2026 — backup retention and freshness follow-through
+
+User verified the Linux retention helper's transferred hash, installed it,
+applied its previewed plan and confirmed zero remaining candidates. A manual
+backup service run at 13:39:17–18 UTC published a new encrypted archive and then
+successfully ran its appended retention hook. The PC retrieved that archive and
+removed its superseded daily pair. Unmanaged copies remained preserved.
+
+Freshness-aware wrapper: 25 simulated wrapper checks and five disposable-file
+integration checks passed in Windows PowerShell 5.1. The integration fixture
+needed execution outside the sandbox; execution policy was unchanged.
+User installed the wrapper and verified a real fresh run, then a synthetic
+27-hour stale test with exit 1, separate IsTest status and a visible TEST toast.
+This proves controlled warning delivery, not an actual stale production incident.
+The manually invoked scheduled task completed at 19:35:22 UTC with result 0,
+complete/non-test/fresh status, age 5.93 hours, two retained points and no pruning.
+At that checkpoint, automatic four-hour PC execution and automatic execution of
+the new server hook remained unobserved. Freshness alerts require the PC job to run; they cannot alert
+while the PC is off or the task is not executing. No guaranteed recovery interval
+is established by the 26-hour threshold.
+
+### December 14, 2026 — automatic execution evidence (user-reported)
+
+Initial PC inspection still showed the December 11 manual run; enabled trigger
+settings alone did not explain that gap. Its cause remains unresolved. A
+controlled sign-out/sign-in produced LastRunTime 09:33:53 Toronto, result 0,
+and complete/non-test/fresh status at 14:34:27 UTC. It retained five daily points;
+newest backup was December 14 03:01:27 UTC, age 11.55 hours. The subsequent
+automatic four-hour repeat showed LastRunTime 13:33:54 Toronto and result 0.
+Its detailed wrapper JSON was not separately supplied for that repeat.
+
+Server journal for 02:55–03:15 UTC shows the automatic backup service starting
+at 03:01:27 and successfully finishing at 03:01:28: encrypted archive/checksum
+published, retention kept December 10–14 daily points, removed zero pairs and
+preserved the unpaired archive. Result success and ExecMainStatus 0 corroborate
+the journal. The timer table was truncated, so exact NEXT/LAST timestamps are
+not inferred from that table. No manual service start was requested for this check.
+This verifies observed automatic paths, not future reliability, fresh-machine
+restoration, or recovery of in-memory active games.
