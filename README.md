@@ -60,6 +60,8 @@ restart is not implemented. See [persistence setup](docs/persistence.md).
 ## Project status
 
 [Product rules](docs/product-rules.md) is the authoritative editable specification.
+[Project specification](docs/project-specification.md) connects intent, architecture,
+requirements, roadmap and release boundaries without duplicating gameplay authority.
 [Verification](docs/verification.md) distinguishes prior evidence from current
 checks. A VPS is provisioned according to reports from Daniel; the app is not yet a
 verified production release. Daniel reported a successful VPS build, applied
@@ -69,8 +71,13 @@ rounds, a 15–13 sudden-death win and private history/link refresh. Missing/inv
 restart were also reported successful on both devices. Selected port-exposure and three-player voting checks also passed by user report;
 both forced HTTPS transports were checked separately. A one-time logical database
 restore and encrypted off-server copy/decryption check passed by user report.
-Recurring backups, full VPS recovery, monitoring/capacity and broader acceptance
-remain pending; active games still do not survive restart.
+Metrics graphs, a disk alert and controlled email delivery have user-reported
+evidence. A newer public-key-encrypted database backup was retrieved and decrypted
+on the PC using restricted access. Daily/seven-copy policy is approved, but
+server/PC schedules, automatic server retention, PC sign-in/four-hour execution,
+freshness checks, a controlled visible failure notification and USB private-key
+recovery have user-reported evidence. Full VPS recovery, capacity and broader
+acceptance remain pending; active games still do not survive restart.
 
 See [project context](docs/project-context.md) and the feature documents under
 `docs/` for approved rules, verification evidence and remaining limitations.

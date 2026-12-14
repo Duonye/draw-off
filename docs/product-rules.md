@@ -1,6 +1,7 @@
 # Draw Off! product rules
 
-Authoritative editable product specification, reconciled December 7, 2026.
+Authoritative editable product specification, gameplay reconciled December 7,
+2026; operational-policy references updated December 10, 2026.
 Current user approvals govern intended behavior; code establishes implemented
 behavior, and verification establishes only the scenarios actually checked.
 Do not silently change a rule to match an exported specification or vice versa.
@@ -125,8 +126,13 @@ not independent verification. Proposed FR/NFR identifiers remain proposed labels
 Retrospective architectural rationales must not be presented as verbatim original
 decision records. No source document becomes authoritative merely by being longer.
 
-Release targets for concurrent rooms, latency, availability, retention, operational
-budget, recovery point and recovery time need explicit agreement and measurement.
+Daily database backups, seven daily recovery points and PC off-server retrieval
+are approved policy; scheduling, retention enforcement and independent key recovery
+have bounded user-reported verification. The approximate 24-hour off-server recovery-point target depends
+on successful backups/retrieval and PC availability. See the
+[project specification](project-specification.md) and current checkpoint.
+Release targets for concurrent rooms, latency, availability, operational budget
+and recovery time still need explicit agreement and measurement.
 The eight-player room limit and chosen VPS size do not establish deployment
 capacity. Proposed starting workload: one eight-player room; proposed P95 event
 acknowledgement target: 500 ms. Neither is an approved or demonstrated service

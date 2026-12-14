@@ -20,10 +20,15 @@ voting/review order and displayed scoring. Most are reports from Daniel. Separat
 protocol checks forced WebSocket and polling through HTTPS without game mutations.
 
 This does not establish active-game restart recovery, a complete gameplay/network
-matrix, capacity, monitoring readiness or database/VPS disaster restoration. The user subsequently completed a protected logical database restore drill,
+matrix, capacity, complete monitoring coverage or full VPS disaster restoration.
+The user subsequently completed a protected logical database restore drill,
 encrypted PC copy/checksum verification, decryption-content verification and
 disposable-target cleanup; see verification.md. This is not a full server rebuild
-or recurring backup policy. Operational baseline/alerts and backup upkeep are next.
+or enforced recurring backups. Service/resource snapshots, metrics graphs and a
+controlled disk-alert email test now have user-reported evidence. Daily backups,
+seven recovery points and PC retrieval are approved policy. Independent key
+recovery, automatic server retention and PC sign-in/four-hour runs now have
+user-reported evidence, along with freshness checks and a controlled visible warning.
 Do not repeat provisioning or interrupt active rooms during later operations.
 
 ## Initial design
@@ -40,9 +45,10 @@ Keep private runtime configuration outside the checkout. Do not copy the Windows
 development `.env` or database into production as an implicit deployment step.
 Provision and migrate a separate production database deliberately.
 
-The application topology below remains a proposal, not installed configuration. Linux distribution,
-runtime installation, proxy and database versions must be checked before their
-manual setup steps. The selected 2 GB / 1 vCPU Basic server is not measured capacity. The reviewed
+The initial topology below has since been implemented according to user reports;
+consult deployment.md for the installed configuration and verification limits.
+Check actual versions before future setup or upgrades. The selected 2 GB / 1 vCPU
+Basic server is not measured capacity. The reviewed
 base price was US$12/month, with US$2.40/month weekly backups; domain, tax and
 future changes are extra. Recheck actual billing rather than extrapolating
 performance or treating the annual equivalent as a recorded annual expense. Resource
@@ -82,8 +88,10 @@ loss requires separate backups. A disk snapshot is not evidence of a tested
 database restore. Deploy while rooms are inactive until live-room recovery exists.
 
 No Docker or multi-server rewrite is required for the initial learning path.
-Initial host setup has the manually reported evidence above; application hosting and
-release acceptance remain unverified. See [deployment preparation](deployment.md)
+
+Initial host setup and selected hosted application scenarios have the evidence
+above; complete release acceptance remains unverified. See [deployment preparation](deployment.md)
+
 for the existing build, smoke check, preflight and hosted verification limits.
 
 References checked December 5, 2026:
