@@ -56,7 +56,7 @@ self/missing-artwork rejection, locking, retry idempotency, private snapshots,
 reconnection, expiry with delayed callbacks, two-player skipping, early votes,
 departure stability, and timer cleanup.
 
-The user reported all five requested browser checks passing: voting opened with
+Daniel reported all five requested browser checks passing: voting opened with
 the former 30-second countdown, self-drawings were excluded, accepted votes locked
 and survived refresh privately, expiry blocked new votes, and other prompts,
 guesses and vote totals remained hidden. The user then approved increasing voting
