@@ -142,4 +142,6 @@ passed the five user-reported browser scenarios. Voting now uses an approved
 passed all reported browser scenarios. Guests receive no review queue or other
 prompts/answers during guessing, voting or review. The subsequently approved
 [round-scoring step](round-scoring-scope.md) now reveals finalized round results
-to current members after the host finishes review; browser verification is pending.
+to current members after the host finishes review. Selected browser and hosted
+results scenarios are recorded in [verification](verification.md); those checks
+do not establish exhaustive player-count or network coverage.

@@ -18,7 +18,20 @@ dependencies and project documentation. npm workspace junctions need to resolve
 within the relocated repository. Open editors, terminals and development
 processes must use the new root after the move.
 
-## Current roadmap checkpoint — December 10, 2026
+## Current roadmap checkpoint — December 14, 2026
+
+The latest operations baseline is committed and pushed as `45105aa`; its GitHub
+Actions push run 49371536132 passed. Backup scripts separately passed 58
+PowerShell checks and 10 Python tests locally. The application workflow does not
+run those script suites. Automatic server backup/retention, PC sign-in/four-hour
+retrieval, freshness checks, a controlled visible warning and USB key recovery
+have bounded evidence. The December 11–14 PC execution gap remains unexplained.
+
+Current task: documentation reconciliation and release-readiness review. Open
+areas include broader hosted multiplayer acceptance, measured capacity, external
+availability monitoring and fresh-machine recovery. Active games remain volatile;
+do not restart active rooms. Older "pending" or "current" statements below are
+dated history and do not override this checkpoint.
 
 [Product rules](product-rules.md) is the authoritative editable specification;
 [verification](verification.md) separates approvals, code and dated evidence.
@@ -35,7 +48,8 @@ project's backlog or publishable repository material.
 - E: local PostgreSQL 19 and Prisma history integration, hashed private history
   access and disk-spooled completed archives are implemented. Pending archives can
   replay after process restart. Active rooms, timers and credentials remain in
-  memory and do not survive restart. Disk-loss recovery is not established.
+  memory and do not survive restart. A logical database restore has bounded
+  evidence; whole-host/disk-loss recovery is not established.
 - F: targeted reliability/security checks and CI configuration exist. Previously
   recorded passes: 118 regression tests and two PostgreSQL integration tests on
   December 4; six deployment-preflight tests on December 5; build/lint and compiled
@@ -309,7 +323,7 @@ retention failure distinctly. Eighteen simulated wrapper checks, seven retention
 checks and five wrapper/real-retention fixture checks passed in PowerShell 5.1.
 The integrated test's generated script was blocked in sandbox temp; the same test
 passed outside the sandbox without policy changes. Local scheduled retention now
-has the manual scheduled-context result above, not automatic repeat evidence.
+also has the later automatic-repeat evidence recorded in Steps 190–196.
 Twelve earlier simulated retrieval checks and
 fourteen wrapper checks passed in Windows PowerShell 5.1. Nine earlier simulated
 preview checks passed. The policy keeps the latest
@@ -319,8 +333,9 @@ enforcement has been applied and integrated. Coordinate server/local retention b
 pruning so local deletion does not cause repeated re-downloads. The prepared
 retriever selects seven daily points from remote manifests before downloading
 archives; this selection update now has the live verification above.
-Seven-copy retention, freshness detection and observed recurring execution remain
-separate pending work. No backup deletion was implemented.
+At the earlier preparation checkpoint, retention, freshness and recurring
+execution were pending. Steps 167–196 supersede that status with bounded
+implementation and user-reported execution evidence.
 
 Earlier documentation interlude: the user requested an intervening update to
 the Drive specification framework and review of its sibling references. That Word

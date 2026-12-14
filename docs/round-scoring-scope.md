@@ -90,4 +90,6 @@ does not introduce database persistence.
 Project plan: playable Draw Off! → roadmap A–G → Phase C review objective verified
 through automated checks and the reported browser scenarios → Phase D scoring
 and results: automated checks and a real three-player browser scenario verified.
-Five normal rounds and advancement are implemented; tie-breaker rules are pending.
+At that milestone, five normal rounds and advancement were implemented and
+tie-breaker rules were pending. Approved repeated sudden death is now implemented;
+see [sudden death](sudden-death.md) and the authoritative product rules.

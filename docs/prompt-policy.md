@@ -53,8 +53,9 @@ see [Answer evaluation](answer-evaluation.md). Other submitted answers need revi
 Voting order, review authority, partial-credit criteria and symmetric partial
 rewards have been reconciled in the evaluation document. Host adjudication is
 verified in the reported browser scenarios. Round scoring and results are now
-implemented with browser verification pending; tie-breaker details still require
-reconciliation.
+implemented with selected browser verification recorded in the evidence register.
+Tie-breaker rules were subsequently approved and implemented; see
+[sudden death](sudden-death.md) for their scope and verification limits.
 The current host policy retains ownership during the disconnect grace period and
 transfers it after expiry; there are no player Ready toggles, and all remaining
 room members must be connected before starting.

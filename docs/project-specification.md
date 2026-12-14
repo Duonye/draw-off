@@ -198,13 +198,36 @@ evidence register; no application tests were rerun just to write this specificat
 | Sessions/access | Selected reconnect, refresh, leave, missing/invalid history-token cases | Comprehensive adversarial security audit |
 | Proxy transports | Agent forced WebSocket and polling HTTPS connections | Full gameplay under each forced transport on every device |
 | Source/recovery | Private remote retrieval, one-time logical DB restore, encrypted off-server checks, isolated USB-key recovery, observed recurring runs and retention/freshness checks | Fresh-machine recovery and long-term operational reliability |
-| Automation | Recorded successful GitHub Actions run for a specific earlier commit | Real PostgreSQL tests and browser tests are not part of that workflow |
+| Automation | GitHub Actions push run 49371536132 passed for operations baseline 45105aa | Real PostgreSQL, browser and backup-script tests are not part of that workflow |
 | Operations/capacity | Reported service/resource snapshots and disk-email test | Measured room capacity, latency/availability objectives and external outage alerting |
 
 An eight-player room limit is a product rule, not deployment load evidence.
 One eight-player test room and a 500 ms P95 acknowledgement objective remain
 proposed targets, not approved guarantees. New acceptance thresholds require
 agreement and measurement before use as completion claims.
+
+### Release-readiness review — December 14, 2026
+
+The private hosted build has selected gameplay/history and operational evidence;
+it is not yet certified for a broad public release. Continue proportionally:
+
+1. Complete a hosted three-player five-round lifecycle, checking voter attribution,
+   cumulative scores, final results and saved history. Existing two-player endings
+   and selected three-player rounds do not establish this complete scenario.
+2. Exercise the approved 2–8 player boundary in a disposable test environment
+   before claiming eight-player hosted capacity. Agree measurable latency/load
+   acceptance before interpreting a load test as release approval.
+3. Review the nine moderate development-tool advisory findings separately.
+   The current npm production-only audit reports zero findings; neither audit is
+   a comprehensive security assessment or evidence about the running VPS tree.
+4. Treat external availability monitoring and a fresh-machine recovery rehearsal
+   as distinct operational work. Private configuration and pending archive spool
+   recovery are not covered by the completed-history database dump.
+
+No dependency, production setting, gameplay rule or acceptance threshold changes
+are authorized merely by this review. Repository visibility/licensing is a
+separate publication decision. The unexplained PC execution gap remains recorded
+despite subsequent successful sign-in and four-hour tests.
 
 ## Roadmap and decisions
 

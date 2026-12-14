@@ -41,9 +41,7 @@ agent protocol evidence. Metrics graphs and a disk-rule email test passed by
 user report; this is not external outage detection. This records user output,
 not a remote audit, and contains no private credentials, keys or live server IP.
 
-## Runtime requirements
-
-### Backup automation maintenance
+## Backup automation maintenance
 
 The user verified automatic server backup/retention and PC sign-in/four-hour
 retrieval on December 14. This is observed execution, not a future reliability
@@ -80,6 +78,8 @@ the Python tests with `py -3 -B scripts/test_server_backup_retention.py` on Wind
 or the appropriate Python 3 interpreter elsewhere. Fixtures do not require real
 keys, database contents or network access. The integration fixture creates a
 temporary script; obey local execution policy rather than bypassing it.
+
+## Runtime requirements
 
 - Serve the built frontend from `apps/web/dist` over HTTPS.
 - Run one continuously available Node backend with WebSocket and HTTP support.
@@ -208,8 +208,8 @@ reconstruct a working VPS. A later dependency/build check may download packages
 and execute install scripts; explain and authorize those impacts first.
 
 Subsequent sections record the independent private source retrieval and one-time
-logical database restore drill. Remaining recovery milestones include recurring
-backup/off-server retention, private configuration and pending spool coverage,
+logical database restore drill. Recurring backup/off-server retention now has
+the December 14 evidence above. Remaining milestones include private configuration and pending spool coverage,
 and a fresh-machine/service recovery exercise. Choose recovery point/time and
 retention targets explicitly. A weekly VPS snapshot is not source backup evidence or proof that the
 database can be restored. Never copy production data or secrets into source Git.

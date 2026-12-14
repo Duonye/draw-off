@@ -6,8 +6,9 @@ historical scope and dated verification. Earlier "current", "next", "pending" or
 [product rules](product-rules.md), [current status](project-context.md) and
 [verification](verification.md) for reconciled behavior and evidence limits.
 
-The drawing stage has one server-owned 90-second deadline. It does not yet
-reveal a gallery, begin guessing, advance to another round, or calculate scores.
+The drawing stage has one server-owned 90-second deadline. At this document's
+initial milestone, gallery, guessing, advancement and scoring were outside scope;
+they are now implemented separately. See product rules for the complete flow.
 
 ## Ownership and privacy
 
@@ -75,4 +76,5 @@ reveal a gallery, begin guessing, advance to another round, or calculate scores.
 
 Drawing completion now reveals a frozen gallery and private rotating guessing
 assignments. See [Gallery and guessing assignments](gallery-and-assignments.md).
-Free-text answers and the guessing timer are not implemented yet.
+Free-text answers and the guessing timer were not implemented at that milestone;
+see [guessing](guessing.md) for their subsequent implementation.

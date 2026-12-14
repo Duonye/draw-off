@@ -531,3 +531,25 @@ the journal. The timer table was truncated, so exact NEXT/LAST timestamps are
 not inferred from that table. No manual service start was requested for this check.
 This verifies observed automatic paths, not future reliability, fresh-machine
 restoration, or recovery of in-memory active games.
+
+### December 14, 2026 — documentation reconciliation and release review
+
+GitHub Actions push run 49371536132 completed successfully for commit 45105aa
+(operations baseline). Its application workflow does not run the new PowerShell
+or Python backup suites. Those separately passed 58 PowerShell checks and 10
+Python tests before that commit. The worktree was clean after pushing it.
+
+Current versus historical statements were reconciled across context, deployment,
+drawing, evaluation, prompts and scoring documentation without changing gameplay.
+Local Node 22.22.0/npm 10.9.4: production build and compiled-server smoke passed.
+The workspace test command, web lint and all six deployment-preflight tests also
+passed in this review. PostgreSQL integration tests and browser/device checks
+were not rerun; no live database or production environment file was loaded.
+The smoke checks startup, health, forced WebSocket/polling, membership, reconnect
+and leave, not PostgreSQL, browser UI, hosted HTTPS or proxy behavior.
+Read-only npm audit reported nine moderate development-tool dependency findings,
+zero high/critical; production-only audit reported zero findings. A registry DNS
+failure inside the sandbox required an authorized network retry. No dependency
+updates or production changes were made. Broader hosted acceptance, measured
+capacity, external availability monitoring and fresh-machine recovery remain
+distinct. See the project specification's ordered release-readiness checks.
