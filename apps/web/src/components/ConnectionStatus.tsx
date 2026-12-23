@@ -34,11 +34,11 @@ export default function ConnectionStatus() {
       <span
         aria-hidden="true"
         className={`h-2.5 w-2.5 rounded-full ${
-          isConnected ? 'bg-green-400' : 'bg-game-coral'
+          isConnected ? 'bg-green-700' : 'bg-game-coral'
         }`}
       />
 
-      <span className={isConnected ? 'text-green-400' : 'text-game-coral'}>
+      <span className={isConnected ? 'text-green-800' : 'text-game-coral'}>
         {isConnected ? 'Server Connected' : 'Server Disconnected'}
       </span>
     </div>
