@@ -37,7 +37,7 @@ export default function RoomLobby({
       <div className="mx-auto max-w-xl">
         <header className="mb-8 flex items-center justify-between">
           <h1 className="text-xl font-extrabold">
-            🎨 Draw Off!
+            Draw Off!
           </h1>
 
           <span className="rounded-full bg-game-surface px-4 py-2 text-sm text-game-secondary">
@@ -48,7 +48,7 @@ export default function RoomLobby({
         {connectionWarning && (
           <div
             role="status"
-            className="mb-6 rounded-xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-400"
+            className="mb-6 rounded-xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-900"
           >
             <p className="font-semibold">{connectionWarning}</p>
             <p className="mt-1">Player statuses may be outdated until your room session is restored.</p>
@@ -104,7 +104,7 @@ export default function RoomLobby({
 
                 {player.isHost && (
                     <span className="text-xs font-semibold text-game-accent">
-                    👑 Host
+                    Host
                     </span>
                 )}
                 </div>
@@ -114,15 +114,15 @@ export default function RoomLobby({
                 <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
                     player.isConnected
-                        ? 'bg-green-500/10 text-green-400'
-                        : 'bg-amber-500/10 text-amber-400'
+                        ? 'bg-green-500/10 text-green-800'
+                        : 'bg-amber-500/10 text-amber-900'
                     }`}
                 >
                     <span
                     aria-hidden="true"
                     className={`h-2 w-2 rounded-full ${
                         player.isConnected
-                        ? 'bg-green-400'
+                        ? 'bg-green-700'
                         : 'bg-amber-400'
                     }`}
                     />
@@ -147,7 +147,7 @@ export default function RoomLobby({
               disabled={!canStart}
               onClick={onStart}
             >
-              {isStarting ? 'Starting…' : '🎮 Start Game'}
+              {isStarting ? 'Starting…' : 'Start Game'}
             </Button>
           )}
 
