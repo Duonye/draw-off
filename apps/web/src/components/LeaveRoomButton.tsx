@@ -15,7 +15,7 @@ export default function LeaveRoomButton({ onConfirm }: { onConfirm: () => void }
   return <>
     <Button variant="secondary" fullWidth onClick={askToLeave}>Leave Room</Button>
     <dialog ref={dialog} aria-labelledby={titleId} aria-describedby={descriptionId}
-      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-slate-600 bg-game-surface p-6 text-game-text backdrop:bg-black/70">
+      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-slate-500 bg-game-surface p-6 text-game-text backdrop:bg-black/70">
       <h2 id={titleId} className="text-xl font-bold">Leave this room?</h2>
       <p id={descriptionId} className="mt-3 text-game-muted">Leaving ends your player session. You will not be able to restore it by refreshing.</p>
       <div className="mt-6 space-y-3">

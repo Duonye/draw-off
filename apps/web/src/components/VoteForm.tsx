@@ -44,7 +44,7 @@ export default function VoteForm({ round, gallery, disabled, closed }: {
           : closed ? <p role="status">Voting complete. No vote was received before the deadline.</p>
             : <form onSubmit={submit} className="space-y-3">
               <label className="block font-semibold" htmlFor="creativity-vote">Your favourite drawing</label>
-              <select id="creativity-vote" value={selected} onChange={(event) => setSelected(event.target.value)} disabled={blocked} className="w-full rounded-xl border border-slate-600 bg-game-surface p-3 text-game-text">
+              <select id="creativity-vote" value={selected} onChange={(event) => setSelected(event.target.value)} disabled={blocked} className="w-full rounded-xl border border-slate-500 bg-game-surface p-3 text-game-text">
                 <option value="">Choose a drawing</option>
                 {gallery.drawings.map((drawing, index) => round.eligibleVotingDrawingIds.includes(drawing.id)
                   ? <option key={drawing.id} value={drawing.id}>Drawing {index + 1}</option> : null)}

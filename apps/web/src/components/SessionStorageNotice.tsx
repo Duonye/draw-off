@@ -3,7 +3,7 @@ import { getGuestSessionWarning, subscribeGuestSessionWarning } from '../lib/gue
 export default function SessionStorageNotice() {
   const warning = useSyncExternalStore(subscribeGuestSessionWarning, getGuestSessionWarning)
   return warning ? (
-    <p role="status" className="border-b border-amber-400/40 bg-amber-950 px-4 py-3 text-center text-sm text-amber-200">
+    <p role="status" className="border-b border-amber-400/40 bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">
       {warning}
     </p>
   ) : null

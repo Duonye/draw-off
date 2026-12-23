@@ -21,7 +21,7 @@ export default function GameHistoryActions({ access }: { access: HistoryAccess }
       setMessage('Private link copied. Anyone with this link can view the saved game once it finishes.')
     } catch { offerManualCopy() }
   }
-  return <div className="space-y-3 rounded-xl border border-slate-600 p-4">
+  return <div className="space-y-3 rounded-xl border border-slate-500 p-4">
     <p className="text-sm text-game-muted">Saved results become available after the game finishes. Keep your access link private.</p>
     <Button variant="secondary" fullWidth onClick={copy}>Copy private history link</Button>
     <Button variant="secondary" fullWidth onClick={() => openHistory(access)}>View saved game</Button>
@@ -30,7 +30,7 @@ export default function GameHistoryActions({ access }: { access: HistoryAccess }
       Private history link
       <textarea readOnly rows={4} value={historyLink(access)}
         onFocus={event => event.currentTarget.select()}
-        className="mt-2 block w-full resize-none rounded-lg border border-slate-600 bg-game-bg p-3 font-mono text-xs font-normal"
+        className="mt-2 block w-full resize-none rounded-lg border border-slate-500 bg-game-bg p-3 font-mono text-xs font-normal"
         spellCheck={false} autoCapitalize="off" />
     </label>}
   </div>

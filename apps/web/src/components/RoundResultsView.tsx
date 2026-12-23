@@ -14,8 +14,8 @@ export default function RoundResultsView({ room, results, playerId, snapshotTime
   const suddenDeath = room.outcome.stage === 'sudden-death'
   return <main className="min-h-screen bg-game-bg px-4 py-8 text-game-text">
     <div className="mx-auto max-w-3xl space-y-6">
-      <header className="flex items-center justify-between"><h1 className="text-xl font-extrabold">🎨 Draw Off!</h1><span>Room {room.code}</span></header>
-      {connectionWarning && <p role="status" className="rounded-xl border border-amber-400/40 p-4 text-amber-400">{connectionWarning} Player membership labels may be outdated until restoration.</p>}
+      <header className="flex items-center justify-between"><h1 className="text-xl font-extrabold">Draw Off!</h1><span>Room {room.code}</span></header>
+      {connectionWarning && <p role="status" className="rounded-xl border border-amber-400/40 p-4 text-amber-900">{connectionWarning} Player membership labels may be outdated until restoration.</p>}
       <h2 className="text-3xl font-bold">{final ? 'Final standings' : 'Round results'}</h2>
       {!results ? <Card><p role="status">Restoring finalized round results…</p></Card> : <>
         <p>{results.roundNumber > (room.round?.totalRounds ?? 5) ? `Sudden-death round ${results.roundNumber - (room.round?.totalRounds ?? 5)}` : `Round ${results.roundNumber} of ${room.round?.totalRounds}`}</p>
@@ -31,7 +31,7 @@ export default function RoundResultsView({ room, results, playerId, snapshotTime
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead><tr>{['Rank', 'Player', 'Guess', 'Draw', 'Votes', 'Round', 'Total'].map((label) => <th key={label} scope="col" className="p-2">{label}</th>)}</tr></thead>
-              <tbody>{results.players.map((player) => <tr key={player.playerId} className="border-t border-slate-600">
+              <tbody>{results.players.map((player) => <tr key={player.playerId} className="border-t border-slate-500">
                 <td className="p-2">{player.rank}</td><th scope="row" className="p-2">{player.displayName}{player.hasLeft ? ' · Left' : suddenDeath && room.outcome.contenderIds.includes(player.playerId) ? ' · Contender' : ''}</th>
                 <td className="p-2">{player.guessingPoints}</td><td className="p-2">{player.drawingPoints}</td><td className="p-2">{player.creativityPoints}</td><td className="p-2">{player.roundTotal}</td><td className="p-2 font-bold">{player.cumulativeTotal}</td>
               </tr>)}</tbody>

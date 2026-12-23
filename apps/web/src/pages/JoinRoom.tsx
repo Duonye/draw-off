@@ -56,10 +56,6 @@ export default function JoinRoom({
     <main className="flex min-h-screen items-center justify-center bg-game-bg px-4 py-8 text-game-text">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div aria-hidden="true" className="mb-4 text-5xl">
-            🎨
-          </div>
-
           <h1 className="text-4xl font-black">
             Join a <span className="text-game-secondary">Room</span>
           </h1>
@@ -104,7 +100,7 @@ export default function JoinRoom({
               />
 
               <Button type="submit" variant="primary" fullWidth disabled={pending}>
-                {pending ? 'Joining room…' : '🚀 Join Room'}
+                {pending ? 'Joining room…' : 'Join room'}
               </Button>
             </div>
           </form>

@@ -8,17 +8,17 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode
 }
 
-const baseStyles = 'rounded-3xl p-6'
+const baseStyles = 'rounded-2xl p-6'
 
 const variantStyles: Record<CardVariant, string> = {
   default:
-    'border border-slate-700 bg-game-surface shadow-xl',
+    'border border-slate-200 bg-game-surface shadow-sm',
 
   highlighted:
-    'border-2 border-game-primary bg-game-surface shadow-xl',
+    'border-2 border-game-primary bg-game-surface shadow-sm',
 
   subtle:
-    'border border-slate-800 bg-game-bg',
+    'border border-slate-200 bg-game-bg',
 }
 
 export default function Card({

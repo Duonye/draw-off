@@ -23,12 +23,12 @@ export default function Input({
 
   const styles = [
     'rounded-xl border bg-game-surface px-4 py-3',
-    'text-game-text placeholder:text-slate-400',
+    'text-game-text placeholder:text-slate-600',
     'outline-none transition-colors',
     'focus:border-game-secondary focus:ring-2',
     'focus:ring-game-secondary/30',
     'disabled:cursor-not-allowed disabled:opacity-50',
-    error ? 'border-game-coral' : 'border-slate-600',
+    error ? 'border-game-coral' : 'border-slate-500',
     fullWidth ? 'w-full' : '',
     className,
   ]
