@@ -16,7 +16,6 @@ import {
 import type { RoomInfo, PrivateRoundState, RoundGallery } from '@draw-off/shared'
 import { GAME_CONFIG } from '@draw-off/shared'
 
-import Card from './components/ui/Card'
 import Button from './components/ui/Button'
 import ConnectionStatus from './components/ConnectionStatus'
 import SessionStorageNotice from './components/SessionStorageNotice'
@@ -407,7 +406,7 @@ function handleLeaveRoom() {
     })
   }
 
-  // Join Room page
+  // Join room page
   
 if (page === 'join') {
   return (
@@ -431,7 +430,7 @@ if (page === 'join') {
 }
 
 
-  // Create Room page
+  // Create room page
   if (page === 'create') {
     return (
       <>
@@ -512,25 +511,7 @@ if (page === 'lobby' && currentRoom && localPlayer) {
     <main className="min-h-screen bg-game-bg px-4 py-6 text-game-text">
       <div className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-5xl flex-col">
 
-        {/* Header */}
-        <header className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span aria-hidden="true" className="text-2xl">
-              🎨
-            </span>
-
-            <span className="text-xl font-extrabold">
-              Draw Off!
-            </span>
-          </div>
-
-          <span className="rounded-full bg-game-surface px-4 py-2 text-sm font-semibold text-game-secondary">
-            2–8 Players
-          </span>
-        </header>
-
-        {/* Main content */}
-        <section className="flex flex-1 flex-col items-center justify-center py-12">         
+        <section className="flex flex-1 flex-col items-center justify-center py-10">
           {roomError && (
             <div
               role="alert"
@@ -539,74 +520,37 @@ if (page === 'lobby' && currentRoom && localPlayer) {
               {roomError}
             </div>
           )}
-          <div
-            aria-hidden="true"
-            className="mb-5 flex items-center gap-4 text-5xl"
-          >
-            <span>✏️</span>
-            <span>✨</span>
-            <span>🖌️</span>
-          </div>
-
-          <h1 className="text-center text-5xl font-black tracking-tight sm:text-7xl">
-            Draw <span className="text-game-primary">Off!</span>
+          <h1 className="text-6xl font-black tracking-tighter sm:text-8xl">
+            Draw <span className="relative inline-block text-game-primary">
+              Off!
+              <svg aria-hidden="true" viewBox="0 0 164 16" className="absolute -bottom-2 left-0 w-full">
+                <path d="M4 12 Q66 1 160 6 Q92 6 52 13" fill="none"
+                  stroke="#eea437" strokeWidth="5" strokeLinecap="round" />
+              </svg>
+            </span>
           </h1>
-
-          <p className="mt-4 text-center text-xl font-semibold text-game-secondary">
-            Draw it. Guess it. Vote. Win.
+          <p className="mt-8 max-w-sm text-center text-lg text-game-muted">
+            Draw your prompt, guess your friends’ drawings and vote for the most creative.
           </p>
 
-          <p className="mt-3 max-w-md text-center text-game-muted">
-            Challenge your friends to a hilarious drawing and guessing competition!
-          </p>
-
-          {/* Game actions */}
-          <Card className="mt-10 w-full max-w-sm">
-            <div className="space-y-4">
-              <Button
-                variant="primary"
-                fullWidth
-                onClick={() => {
-                  setRoomError('')
-                  setPage('create')
-                }}
-              >
-                🎮 Create Room
-              </Button>
-
-              <Button
-                variant="secondary"
-                fullWidth
-                onClick={() => {
-                  setRoomError('')
-                  setPage('join')
-                }}
-              >
-                🚀 Join Room
-              </Button>
-            </div>
-
-            <p className="mt-5 text-center text-sm text-game-muted">
-              No account needed. Just pick a name and play!
-            </p>
-          </Card>
-
-          {/* Game information */}
-          <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm font-medium text-game-muted">
-            <span>👥 2–8 Players</span>
-            <span>⏱️ {GAME_CONFIG.DRAWING_TIME_SECONDS}s Drawing</span>
-            <span>🏆 5 Rounds</span>
+          <div className="mt-9 grid w-full max-w-xs gap-3">
+            <Button onClick={() => { setRoomError(''); setPage('create') }}>
+              Create room
+            </Button>
+            <Button variant="secondary" onClick={() => { setRoomError(''); setPage('join') }}>
+              Join room
+            </Button>
           </div>
+          <p className="mt-5 text-center text-sm text-game-muted">
+            {GAME_CONFIG.MIN_PLAYERS}–{GAME_CONFIG.MAX_PLAYERS} players · {GAME_CONFIG.TOTAL_ROUNDS} rounds · No account needed
+          </p>
         </section>
 
-        {/* Footer */}
-        <footer className="flex flex-col items-center gap-3 py-4">
+        <footer className="flex flex-wrap items-center justify-center gap-4 border-t border-slate-200 pt-5 sm:justify-between">
           <ConnectionStatus />
-
-          <Button variant="secondary" onClick={() => { window.location.hash = 'history' }}>Saved game history</Button>
-          <p className="text-center text-sm text-slate-500">
-            Draw Off! — A multiplayer drawing party game
-          </p>
+          <a href="#history" className="text-sm font-semibold text-game-secondary hover:underline">
+            Saved game history
+          </a>
         </footer>
 
       </div>
