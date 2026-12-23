@@ -41,11 +41,11 @@ export default function GamePreparation({ room, privateRound, gallery, connectio
     <main className="min-h-screen bg-game-bg px-4 py-8 text-game-text">
       <div className="mx-auto max-w-xl space-y-6">
         <header className="flex items-center justify-between">
-          <h1 className="text-xl font-extrabold">🎨 Draw Off!</h1>
+          <h1 className="text-xl font-extrabold">Draw Off!</h1>
           <span className="text-sm text-game-secondary">Room {room.code}</span>
         </header>
         {connectionWarning && (
-          <div role="status" className="rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 text-sm text-amber-400">
+          <div role="status" className="rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 text-sm text-amber-900">
             <p>{connectionWarning}</p>
             <p className="mt-1">Player statuses may be outdated until your room session is restored.</p>
           </div>
