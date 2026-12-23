@@ -3,17 +3,17 @@
 
 /* Draw Off! design tokens */
 @theme {
-  --color-game-bg: #0b1020;
-  --color-game-surface: #17213a;
-  --color-game-primary: #818cf8;
-  --color-game-secondary: #22d3ee;
-  --color-game-accent: #fbbf24;
-  --color-game-coral: #fb7185;
+  --color-game-bg: #faf9f4;
+  --color-game-surface: #ffffff;
+  --color-game-primary: #006b60;
+  --color-game-secondary: #125c59;
+  --color-game-accent: #884709;
+  --color-game-coral: #b32e32;
 
-  --color-game-text: #f8fafc;
-  --color-game-muted: #cbd5e1;
+  --color-game-text: #192e32;
+  --color-game-muted: #506164;
 
-  --font-game: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-game: "Segoe UI", system-ui, sans-serif;
 }
 
 /* Global application styles */
