@@ -43,16 +43,12 @@ export default function CreateRoom({
       <div className="w-full max-w-md">
         {/* Page heading */}
         <div className="mb-8 text-center">
-          <div aria-hidden="true" className="mb-4 text-5xl">
-            🎉
-          </div>
-
           <h1 className="text-4xl font-black">
             Create a <span className="text-game-primary">Room</span>
           </h1>
 
           <p className="mt-3 text-game-muted">
-            Start a new drawing challenge with your friends!
+            Choose a name, then share the room code.
           </p>
         </div>
 
@@ -77,24 +73,24 @@ export default function CreateRoom({
               {/* Game information */}
               <div className="space-y-3 rounded-xl bg-game-bg p-4">
                 <h2 className="font-bold text-game-text">
-                  Game Settings
+                  Game details
                 </h2>
 
                 <p className="text-sm text-game-muted">
-                  👥 2–8 Players
+                  {GAME_CONFIG.MIN_PLAYERS}–{GAME_CONFIG.MAX_PLAYERS} players
                 </p>
 
                 <p className="text-sm text-game-muted">
-                  ⏱️ {GAME_CONFIG.DRAWING_TIME_SECONDS}-second drawing rounds
+                  {GAME_CONFIG.DRAWING_TIME_SECONDS}-second drawing rounds
                 </p>
 
                 <p className="text-sm text-game-muted">
-                  🏆 5 rounds per game
+                  {GAME_CONFIG.TOTAL_ROUNDS} rounds per game
                 </p>
               </div>
 
               <Button type="submit" variant="primary" fullWidth disabled={pending}>
-                {pending ? 'Creating room…' : '🎮 Create Room'}
+                {pending ? 'Creating room…' : 'Create room'}
               </Button>
             </div>
           </form>
